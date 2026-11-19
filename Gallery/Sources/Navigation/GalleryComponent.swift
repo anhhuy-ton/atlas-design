@@ -9,6 +9,8 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
     case toast
     case dialog
     case bottomSheet
+    case progressBar
+    case flowLayout
 
     var id: Self { self }
 
@@ -24,6 +26,8 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .toast: "Toast"
         case .dialog: "Dialog"
         case .bottomSheet: "BottomSheet"
+        case .progressBar: "ProgressBar"
+        case .flowLayout: "FlowLayout"
         }
     }
 
@@ -39,6 +43,8 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .toast: "text.bubble"
         case .dialog: "macwindow"
         case .bottomSheet: "rectangle.bottomhalf.inset.filled"
+        case .progressBar: "chart.bar.fill"
+        case .flowLayout: "square.grid.3x1.below.line.grid.1x2"
         }
     }
 }

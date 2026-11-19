@@ -15,6 +15,8 @@ struct ComponentScreen: View {
         case .toast: ToastGallery()
         case .dialog: DialogGallery()
         case .bottomSheet: BottomSheetGallery()
+        case .progressBar: ProgressBarGallery()
+        case .flowLayout: FlowLayoutGallery()
         }
     }
 }

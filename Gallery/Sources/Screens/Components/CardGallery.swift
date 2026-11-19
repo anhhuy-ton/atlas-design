@@ -16,6 +16,15 @@ struct CardGallery: View {
                     }
                 }
             }
+            GallerySection("Pressable") {
+                Button {} label: {
+                    MoonCard(variant: .outlined) {
+                        MoonText("Press and hold", style: \.titleMedium)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .buttonStyle(.moonPressable)
+            }
         }
     }
 }
