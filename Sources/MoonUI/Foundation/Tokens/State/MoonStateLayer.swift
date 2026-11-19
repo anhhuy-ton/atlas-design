@@ -7,6 +7,7 @@ public struct MoonStateLayer: Sendable, Equatable {
     public let disabledContent: Double
     public let disabled: Double
     public let focusRing: Double
+    public let scrim: Double
 
     public init(
         hovered: Double,
@@ -16,7 +17,8 @@ public struct MoonStateLayer: Sendable, Equatable {
         disabledContainer: Double,
         disabledContent: Double,
         disabled: Double,
-        focusRing: Double
+        focusRing: Double,
+        scrim: Double
     ) {
         self.hovered = hovered
         self.focused = focused
@@ -26,6 +28,7 @@ public struct MoonStateLayer: Sendable, Equatable {
         self.disabledContent = disabledContent
         self.disabled = disabled
         self.focusRing = focusRing
+        self.scrim = scrim
     }
 }
 
@@ -38,6 +41,7 @@ public extension MoonStateLayer {
         disabledContainer: 0.12,
         disabledContent: 0.38,
         disabled: 0.5,
-        focusRing: 0.5
+        focusRing: 0.5,
+        scrim: 0.5
     )
 }

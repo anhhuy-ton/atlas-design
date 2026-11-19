@@ -2,16 +2,16 @@ import Testing
 @testable import MoonUI
 
 @MainActor
-struct MoonEmptyStateActionTests {
+struct MoonButtonActionTests {
     @Test func defaultsToFilledVariant() {
-        let action = MoonEmptyStateAction("Retry") {}
+        let action = MoonButtonAction("Retry") {}
 
         #expect(action.variant == .filled)
     }
 
     @Test func handlerRunsWhenInvoked() {
         var didRun = false
-        let action = MoonEmptyStateAction("Retry") { didRun = true }
+        let action = MoonButtonAction("Retry") { didRun = true }
 
         action.handler()
 

@@ -39,6 +39,10 @@ public struct MoonButton: View {
         self.action = action
     }
 
+    public init(_ action: MoonButtonAction, size: MoonButtonSize = .medium) {
+        self.init(action.title, variant: action.variant, size: size, action: action.handler)
+    }
+
     public var body: some View {
         Button(action: action) {
             HStack(spacing: theme.spacing.small) {

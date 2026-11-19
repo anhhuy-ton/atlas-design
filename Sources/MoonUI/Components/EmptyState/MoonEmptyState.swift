@@ -9,13 +9,13 @@ public struct MoonEmptyState: View {
     private let systemImage: String
     private let title: LocalizedStringKey
     private let message: LocalizedStringKey?
-    private let action: MoonEmptyStateAction?
+    private let action: MoonButtonAction?
 
     public init(
         systemImage: String,
         title: LocalizedStringKey,
         message: LocalizedStringKey? = nil,
-        action: MoonEmptyStateAction? = nil
+        action: MoonButtonAction? = nil
     ) {
         self.systemImage = systemImage
         self.title = title
@@ -34,7 +34,7 @@ public struct MoonEmptyState: View {
             }
             .multilineTextAlignment(.center)
             if let action {
-                MoonButton(action.title, variant: action.variant, size: .small, action: action.handler)
+                MoonButton(action, size: .small)
             }
         }
         .padding(theme.spacing.large)
@@ -59,7 +59,7 @@ public struct MoonEmptyState: View {
                     systemImage: "tray",
                     title: "No messages",
                     message: "New messages will appear here.",
-                    action: MoonEmptyStateAction("Refresh", variant: .outlined) {}
+                    action: MoonButtonAction("Refresh", variant: .outlined) {}
                 )
                 MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
             }

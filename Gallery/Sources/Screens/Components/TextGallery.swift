@@ -21,16 +21,18 @@ struct TextGallery: View {
     ]
 
     var body: some View {
-        GallerySection("Type scale") {
-            ForEach(Self.roles, id: \.name) { role in
-                MoonText(verbatim: role.name, style: role.style)
+        GalleryScreen(.text) {
+            GallerySection("Type scale") {
+                ForEach(Self.roles, id: \.name) { role in
+                    MoonText(verbatim: role.name, style: role.style)
+                }
             }
-        }
-        GallerySection("Colors") {
-            MoonText("On surface")
-            MoonText("On surface variant", color: \.onSurfaceVariant)
-            MoonText("Primary", color: \.primary)
-            MoonText("Error", color: \.error)
+            GallerySection("Colors") {
+                MoonText("On surface")
+                MoonText("On surface variant", color: \.onSurfaceVariant)
+                MoonText("Primary", color: \.primary)
+                MoonText("Error", color: \.error)
+            }
         }
     }
 }

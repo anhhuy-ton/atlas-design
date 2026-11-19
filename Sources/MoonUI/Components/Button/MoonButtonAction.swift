@@ -1,6 +1,6 @@
 import SwiftUI
 
-public struct MoonEmptyStateAction {
+public struct MoonButtonAction {
     let title: LocalizedStringKey
     let variant: MoonButtonVariant
     let handler: () -> Void

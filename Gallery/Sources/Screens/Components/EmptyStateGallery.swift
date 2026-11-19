@@ -7,21 +7,23 @@ struct EmptyStateGallery: View {
     @State private var isRefreshing = false
 
     var body: some View {
-        GallerySection("With message and action") {
-            if isRefreshing {
-                MoonSpinner()
-                    .frame(maxWidth: .infinity)
-            } else {
-                MoonEmptyState(
-                    systemImage: "tray",
-                    title: "No messages",
-                    message: "New messages will appear here.",
-                    action: MoonEmptyStateAction("Refresh", variant: .tonal) { refresh() }
-                )
+        GalleryScreen(.emptyState) {
+            GallerySection("With message and action") {
+                if isRefreshing {
+                    MoonSpinner()
+                        .frame(maxWidth: .infinity)
+                } else {
+                    MoonEmptyState(
+                        systemImage: "tray",
+                        title: "No messages",
+                        message: "New messages will appear here.",
+                        action: MoonButtonAction("Refresh", variant: .tonal) { refresh() }
+                    )
+                }
             }
-        }
-        GallerySection("Title only") {
-            MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
+            GallerySection("Title only") {
+                MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
+            }
         }
     }
 

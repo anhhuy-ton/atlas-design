@@ -2,7 +2,7 @@
 
 Shared UI library used by multiple apps. Built with SwiftUI and Combine. Provides primitive components, design tokens, theming, and a Coordinator protocol for MVVM-C navigation.
 
-- Platform: iOS 16+ (`platforms: [.iOS(.v16)]` in `Package.swift`)
+- Platform: iOS 17+ (`platforms: [.iOS(.v17)]` in `Package.swift`)
 - Swift 6 language mode, strict concurrency
 - No third-party dependencies
 - App-agnostic: no app-specific strings, assets, routes, or business logic
@@ -66,13 +66,16 @@ Sources/MoonUI/
 │   ├── Tokens/          Color, Typography, Shape, Spacing, Elevation, State, Stroke (Material 3 names)
 │   └── Theme/           MoonTheme, theme EnvironmentKey, View+MoonTheme
 ├── Components/
-│   ├── Button/          MoonButton, MoonButtonStyle, MoonButtonVariant
+│   ├── Button/          MoonButton, MoonButtonStyle, MoonButtonVariant, MoonButtonSize, MoonButtonAction
 │   ├── Text/
 │   ├── TextField/
 │   ├── Icon/
 │   ├── Card/
 │   ├── Spinner/
-│   └── EmptyState/
+│   ├── EmptyState/
+│   ├── Toast/           MoonToast data, view, modifier, View+MoonToast
+│   ├── Dialog/          MoonDialog data, view, modifier, View+MoonDialog
+│   └── BottomSheet/     autosizing sheet container, modifier, View+MoonBottomSheet
 ├── Modifiers/           reusable ViewModifiers and their View extensions
 ├── Coordinator/         Coordinator, CoordinatorView, Presentation types
 ├── Extensions/          TypeName+Feature.swift for Foundation/SwiftUI types
@@ -87,7 +90,7 @@ Gallery/                 iOS showcase app, depends on MoonUI as a local package
     └── Screens/         ComponentListView, ComponentScreen, Components/<Name>Gallery
 ```
 
-- One folder per component under `Components/`, holding the view, its style, configuration, and variants.
+- One folder per component under `Components/`, holding the view, its style, configuration, variants, and any modifier specific to that component. `Modifiers/` is only for modifiers shared across components.
 - No `Utils`, `Helpers`, `Common`, `Shared`, `Misc`, or similar catch-all folders.
 - Add a new top-level folder only for a single, clearly named responsibility.
 - Tests mirror source paths: `Sources/MoonUI/Coordinator/X.swift` → `Tests/MoonUITests/Coordinator/XTests.swift`.
@@ -103,6 +106,7 @@ Gallery/                 iOS showcase app, depends on MoonUI as a local package
 ## Components
 
 - Public API takes data and closures only. No ViewModels inside primitives.
+- Overlays are data-driven through bindings: `.moonToast($toast)`, `.moonDialog($dialog)`, `.moonBottomSheet(isPresented:)`. Button-like actions use `MoonButtonAction`.
 - Read styling from tokens and the theme in `@Environment`.
 - Expose customization through style protocols, following the `ButtonStyle` pattern.
 - Support Dynamic Type, Dark Mode, and accessibility labels/traits.

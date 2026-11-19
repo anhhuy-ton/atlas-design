@@ -3,11 +3,11 @@ import SwiftUI
 
 struct GalleryScreen<Content: View>: View {
     @Environment(\.moonTheme) private var theme
-    private let title: String
+    private let component: GalleryComponent
     private let content: Content
 
-    init(title: String, @ViewBuilder content: () -> Content) {
-        self.title = title
+    init(_ component: GalleryComponent, @ViewBuilder content: () -> Content) {
+        self.component = component
         self.content = content()
     }
 
@@ -20,7 +20,7 @@ struct GalleryScreen<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .moonBackground(\.surface)
-        .navigationTitle(title)
+        .navigationTitle(component.title)
         .navigationBarTitleDisplayMode(.inline)
     }
 }
