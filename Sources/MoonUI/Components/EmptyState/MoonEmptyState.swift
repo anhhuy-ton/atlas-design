@@ -1,7 +1,11 @@
 import SwiftUI
 
 public struct MoonEmptyState: View {
+    private static let baseMediaSize: CGFloat = 40
+
     @Environment(\.moonTheme) private var theme
+    @Environment(\.moonColorScheme) private var colors
+    @ScaledMetric private var mediaSize = MoonEmptyState.baseMediaSize
     private let systemImage: String
     private let title: LocalizedStringKey
     private let message: LocalizedStringKey?
@@ -20,21 +24,30 @@ public struct MoonEmptyState: View {
     }
 
     public var body: some View {
-        VStack(spacing: theme.spacing.large) {
-            MoonIcon(systemName: systemImage, size: .large)
+        VStack(spacing: theme.spacing.medium) {
+            media
             VStack(spacing: theme.spacing.small) {
-                MoonText(title, style: \.titleLarge)
+                MoonText(title, style: \.titleMedium)
                 if let message {
                     MoonText(message, style: \.bodyMedium, color: \.onSurfaceVariant)
                 }
             }
             .multilineTextAlignment(.center)
             if let action {
-                MoonButton(action.title, variant: action.variant, action: action.handler)
+                MoonButton(action.title, variant: action.variant, size: .small, action: action.handler)
             }
         }
         .padding(theme.spacing.large)
         .frame(maxWidth: .infinity)
+    }
+
+    private var media: some View {
+        MoonIcon(systemName: systemImage, size: .large, color: \.onSurface)
+            .frame(width: mediaSize, height: mediaSize)
+            .background(
+                RoundedRectangle(cornerRadius: theme.shapes.small)
+                    .fill(colors.surfaceContainerHighest)
+            )
     }
 }
 
@@ -46,7 +59,7 @@ public struct MoonEmptyState: View {
                     systemImage: "tray",
                     title: "No messages",
                     message: "New messages will appear here.",
-                    action: MoonEmptyStateAction("Refresh", variant: .tonal) {}
+                    action: MoonEmptyStateAction("Refresh", variant: .outlined) {}
                 )
                 MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
             }

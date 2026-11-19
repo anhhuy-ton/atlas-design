@@ -5,8 +5,9 @@ extension MoonButtonVariant {
         switch self {
         case .filled: colors.primary
         case .tonal: colors.secondaryContainer
+        case .outlined: colors.surface
         case .elevated: colors.surfaceContainerLow
-        case .outlined, .text: .clear
+        case .text: .clear
         }
     }
 
@@ -14,32 +15,22 @@ extension MoonButtonVariant {
         switch self {
         case .filled: colors.onPrimary
         case .tonal: colors.onSecondaryContainer
-        case .outlined, .text, .elevated: colors.primary
+        case .outlined, .text, .elevated: colors.onSurface
         }
     }
 
     func borderColor(in colors: MoonColorScheme) -> Color {
         switch self {
-        case .outlined: colors.outline
+        case .outlined: colors.outlineVariant
         case .filled, .tonal, .text, .elevated: .clear
         }
     }
 
-    var hasContainer: Bool {
-        switch self {
-        case .filled, .tonal, .elevated: true
-        case .outlined, .text: false
-        }
-    }
-
-    var hasBorder: Bool {
-        self == .outlined
-    }
-
     var elevation: KeyPath<MoonElevation, MoonShadow> {
         switch self {
-        case .elevated: \.level1
-        case .filled, .tonal, .outlined, .text: \.level0
+        case .filled, .tonal, .outlined: \.level1
+        case .elevated: \.level2
+        case .text: \.level0
         }
     }
 }

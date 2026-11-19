@@ -1,58 +1,53 @@
 import SwiftUI
 
 struct MoonStyledButton: View {
-    private static let baseMinHeight: CGFloat = 40
-    private static let textVariantHorizontalPadding: CGFloat = 12
-
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.moonTheme) private var theme
     @Environment(\.moonColorScheme) private var colors
-    @ScaledMetric private var minHeight = MoonStyledButton.baseMinHeight
-    let configuration: ButtonStyleConfiguration
-    let variant: MoonButtonVariant
+    @ScaledMetric private var height: CGFloat
+    private let configuration: ButtonStyleConfiguration
+    private let variant: MoonButtonVariant
+    private let size: MoonButtonSize
+    private let isIconOnly: Bool
+
+    init(
+        configuration: ButtonStyleConfiguration,
+        variant: MoonButtonVariant,
+        size: MoonButtonSize,
+        isIconOnly: Bool
+    ) {
+        self.configuration = configuration
+        self.variant = variant
+        self.size = size
+        self.isIconOnly = isIconOnly
+        _height = ScaledMetric(wrappedValue: size.height)
+    }
 
     var body: some View {
         configuration.label
             .moonTextStyle(\.labelLarge)
             .lineLimit(1)
-            .foregroundColor(contentColor)
-            .padding(.horizontal, horizontalPadding)
-            .frame(minHeight: minHeight)
+            .foregroundColor(variant.contentColor(in: colors))
+            .padding(.horizontal, isIconOnly ? 0 : size.horizontalPadding)
+            .frame(minWidth: height, minHeight: height)
             .background(background)
-            .contentShape(Capsule())
+            .contentShape(shape)
+            .opacity(isEnabled ? 1 : theme.stateLayer.disabled)
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: theme.shapes.small)
     }
 
     private var background: some View {
-        Capsule()
-            .fill(containerColor)
-            .overlay(Capsule().fill(stateLayerColor))
-            .overlay(Capsule().strokeBorder(borderColor, lineWidth: theme.stroke.thin))
-            .moonElevation(isEnabled ? variant.elevation : \.level0)
+        shape
+            .fill(variant.containerColor(in: colors))
+            .overlay(shape.fill(pressedColor))
+            .overlay(shape.strokeBorder(variant.borderColor(in: colors), lineWidth: theme.stroke.thin))
+            .moonElevation(variant.elevation)
     }
 
-    private var horizontalPadding: CGFloat {
-        variant == .text ? Self.textVariantHorizontalPadding : theme.spacing.large
-    }
-
-    private var contentColor: Color {
-        isEnabled ? variant.contentColor(in: colors) : disabledColor(theme.stateLayer.disabledContent)
-    }
-
-    private var containerColor: Color {
-        guard variant.hasContainer else { return .clear }
-        return isEnabled ? variant.containerColor(in: colors) : disabledColor(theme.stateLayer.disabledContainer)
-    }
-
-    private var borderColor: Color {
-        guard variant.hasBorder else { return .clear }
-        return isEnabled ? variant.borderColor(in: colors) : disabledColor(theme.stateLayer.disabledContainer)
-    }
-
-    private var stateLayerColor: Color {
+    private var pressedColor: Color {
         variant.contentColor(in: colors).opacity(configuration.isPressed ? theme.stateLayer.pressed : 0)
-    }
-
-    private func disabledColor(_ opacity: Double) -> Color {
-        colors.onSurface.opacity(opacity)
     }
 }

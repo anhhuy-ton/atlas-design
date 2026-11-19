@@ -1,15 +1,17 @@
 import SwiftUI
 
 public struct MoonTextField: View {
-    private static let baseMinHeight: CGFloat = 56
+    private static let baseHeight: CGFloat = 44
+    private static let horizontalPadding: CGFloat = 12
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.moonTheme) private var theme
     @Environment(\.moonColorScheme) private var colors
     @FocusState private var isFocused: Bool
-    @ScaledMetric private var minHeight = MoonTextField.baseMinHeight
+    @ScaledMetric private var height = MoonTextField.baseHeight
     @Binding private var text: String
     private let label: LocalizedStringKey
+    private let placeholder: LocalizedStringResource?
     private let variant: MoonTextFieldVariant
     private let supportingText: LocalizedStringKey?
     private let isError: Bool
@@ -17,91 +19,83 @@ public struct MoonTextField: View {
     public init(
         _ label: LocalizedStringKey,
         text: Binding<String>,
+        placeholder: LocalizedStringResource? = nil,
         variant: MoonTextFieldVariant = .outlined,
         supportingText: LocalizedStringKey? = nil,
         isError: Bool = false
     ) {
         self.label = label
         self._text = text
+        self.placeholder = placeholder
         self.variant = variant
         self.supportingText = supportingText
         self.isError = isError
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: theme.spacing.extraSmall) {
+        VStack(alignment: .leading, spacing: theme.spacing.small) {
+            MoonText(label, style: \.labelLarge, color: isError ? \.error : \.onSurface)
             field
             if let supportingText {
-                MoonText(supportingText, style: \.bodySmall, color: isError ? \.error : \.onSurfaceVariant)
-                    .padding(.horizontal, theme.spacing.medium)
+                MoonText(supportingText, style: \.bodyMedium, color: isError ? \.error : \.onSurfaceVariant)
             }
         }
-        .animation(.default, value: isLabelFloating)
+        .opacity(isEnabled ? 1 : theme.stateLayer.disabled)
     }
 
     private var field: some View {
-        VStack(alignment: .leading) {
-            if isLabelFloating {
-                Text(label)
-                    .moonTextStyle(\.bodySmall)
-                    .foregroundColor(labelColor)
-            }
-            TextField("", text: $text, prompt: isLabelFloating ? nil : Text(label).foregroundColor(labelColor))
-                .moonTextStyle(\.bodyLarge)
-                .foregroundColor(inputColor)
-                .tint(colors.primary)
-                .focused($isFocused)
-                .accessibilityLabel(Text(label))
-        }
-        .padding(.horizontal, theme.spacing.medium)
-        .padding(.vertical, theme.spacing.small)
-        .frame(maxWidth: .infinity, minHeight: minHeight, alignment: .leading)
-        .background(container)
-        .contentShape(Rectangle())
-        .onTapGesture { isFocused = true }
+        TextField("", text: $text, prompt: prompt)
+            .moonTextStyle(\.bodyLarge)
+            .foregroundColor(colors.onSurface)
+            .tint(colors.primary)
+            .focused($isFocused)
+            .accessibilityLabel(Text(label))
+            .padding(.horizontal, Self.horizontalPadding)
+            .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
+            .background(container)
+            .overlay(focusRing)
+            .contentShape(shape)
+            .onTapGesture { isFocused = true }
     }
 
-    @ViewBuilder
+    private var prompt: Text? {
+        placeholder.map { Text(verbatim: String(localized: $0)).foregroundColor(colors.onSurfaceVariant) }
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: theme.shapes.small)
+    }
+
     private var container: some View {
-        let shape = RoundedRectangle(cornerRadius: theme.shapes.extraSmall)
+        shape
+            .fill(containerColor)
+            .overlay(shape.strokeBorder(borderColor, lineWidth: theme.stroke.thin))
+            .moonElevation(variant == .outlined ? \.level1 : \.level0)
+    }
+
+    private var focusRing: some View {
+        RoundedRectangle(cornerRadius: theme.shapes.small + theme.stroke.ring / 2)
+            .stroke(accentColor.opacity(isFocused ? theme.stateLayer.focusRing : 0), lineWidth: theme.stroke.ring)
+            .padding(-theme.stroke.ring / 2)
+    }
+
+    private var accentColor: Color {
+        isError ? colors.error : colors.primary
+    }
+
+    private var containerColor: Color {
         switch variant {
-        case .outlined:
-            shape.strokeBorder(indicatorColor, lineWidth: indicatorWidth)
-        case .filled:
-            shape
-                .fill(colors.surfaceContainerHighest)
-                .overlay(alignment: .bottom) {
-                    Rectangle()
-                        .fill(indicatorColor)
-                        .frame(height: indicatorWidth)
-                }
-                .clipShape(shape)
+        case .outlined: colors.surface
+        case .filled: colors.surfaceContainerHighest
         }
     }
 
-    private var isLabelFloating: Bool {
-        isFocused || !text.isEmpty
-    }
-
-    private var indicatorWidth: CGFloat {
-        isFocused ? theme.stroke.thick : theme.stroke.thin
-    }
-
-    private var indicatorColor: Color {
-        guard isEnabled else { return colors.onSurface.opacity(theme.stateLayer.disabledContainer) }
-        if isError { return colors.error }
-        if isFocused { return colors.primary }
-        return variant == .outlined ? colors.outline : colors.onSurfaceVariant
-    }
-
-    private var labelColor: Color {
-        guard isEnabled else { return colors.onSurface.opacity(theme.stateLayer.disabledContent) }
-        if isError { return colors.error }
-        return isFocused ? colors.primary : colors.onSurfaceVariant
-    }
-
-    private var inputColor: Color {
-        isEnabled ? colors.onSurface : colors.onSurface.opacity(theme.stateLayer.disabledContent)
+    private var borderColor: Color {
+        if isError || isFocused { return accentColor }
+        switch variant {
+        case .outlined: return colors.outlineVariant
+        case .filled: return .clear
+        }
     }
 }
 
@@ -109,10 +103,10 @@ public struct MoonTextField: View {
     VStack(spacing: 0) {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             VStack(spacing: 16) {
-                MoonTextField("Name", text: .constant(""), supportingText: "Required")
-                MoonTextField("Email", text: .constant("moon@example.com"), variant: .filled)
-                MoonTextField("Email", text: .constant("moon@example.com"), supportingText: "Invalid email", isError: true)
-                MoonTextField("Disabled", text: .constant("moon@example.com"), variant: .filled)
+                MoonTextField("Name", text: .constant(""), placeholder: "Jane Doe", supportingText: "Shown on your profile.")
+                MoonTextField("Search", text: .constant(""), placeholder: "Search…", variant: .filled)
+                MoonTextField("Email", text: .constant("moon"), supportingText: "Enter a valid email.", isError: true)
+                MoonTextField("Disabled", text: .constant("Read only"))
                     .disabled(true)
             }
             .padding()

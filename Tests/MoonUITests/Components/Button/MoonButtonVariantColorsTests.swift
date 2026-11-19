@@ -15,23 +15,22 @@ struct MoonButtonVariantColorsTests {
         #expect(MoonButtonVariant.tonal.contentColor(in: colors) == colors.onSecondaryContainer)
     }
 
-    @Test func outlinedHasOutlineBorderAndNoContainer() {
-        #expect(MoonButtonVariant.outlined.hasBorder)
-        #expect(!MoonButtonVariant.outlined.hasContainer)
-        #expect(MoonButtonVariant.outlined.borderColor(in: colors) == colors.outline)
-        #expect(MoonButtonVariant.outlined.contentColor(in: colors) == colors.primary)
+    @Test func outlinedIsNeutralWithOutlineVariantBorder() {
+        #expect(MoonButtonVariant.outlined.containerColor(in: colors) == colors.surface)
+        #expect(MoonButtonVariant.outlined.contentColor(in: colors) == colors.onSurface)
+        #expect(MoonButtonVariant.outlined.borderColor(in: colors) == colors.outlineVariant)
     }
 
-    @Test func textHasNoContainerOrBorder() {
-        #expect(!MoonButtonVariant.text.hasContainer)
-        #expect(!MoonButtonVariant.text.hasBorder)
-        #expect(MoonButtonVariant.text.contentColor(in: colors) == colors.primary)
+    @Test func textIsGhost() {
+        #expect(MoonButtonVariant.text.containerColor(in: colors) == .clear)
+        #expect(MoonButtonVariant.text.borderColor(in: colors) == .clear)
+        #expect(MoonButtonVariant.text.contentColor(in: colors) == colors.onSurface)
+        #expect(MoonButtonVariant.text.elevation == \MoonElevation.level0)
     }
 
-    @Test func onlyElevatedIsRaised() {
+    @Test func elevatedHasTheStrongestShadow() {
         #expect(MoonButtonVariant.elevated.containerColor(in: colors) == colors.surfaceContainerLow)
-        #expect(MoonButtonVariant.elevated.elevation == \MoonElevation.level1)
-        let flatVariants = MoonButtonVariant.allCases.filter { $0 != .elevated }
-        #expect(flatVariants.allSatisfy { $0.elevation == \MoonElevation.level0 })
+        #expect(MoonButtonVariant.elevated.elevation == \MoonElevation.level2)
+        #expect(MoonButtonVariant.filled.elevation == \MoonElevation.level1)
     }
 }

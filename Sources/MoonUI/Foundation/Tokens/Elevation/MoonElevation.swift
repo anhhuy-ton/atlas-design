@@ -26,10 +26,10 @@ public struct MoonElevation: Sendable, Equatable {
 public extension MoonElevation {
     static let standard = MoonElevation(
         level0: MoonShadow(radius: 0, y: 0, opacity: 0),
-        level1: MoonShadow(radius: 1, y: 1, opacity: 0.2),
-        level2: MoonShadow(radius: 3, y: 1, opacity: 0.2),
-        level3: MoonShadow(radius: 6, y: 2, opacity: 0.2),
-        level4: MoonShadow(radius: 8, y: 4, opacity: 0.2),
-        level5: MoonShadow(radius: 12, y: 6, opacity: 0.2)
+        level1: MoonShadow(radius: 1, y: 1, opacity: 0.05),
+        level2: MoonShadow(radius: 2, y: 1, opacity: 0.1),
+        level3: MoonShadow(radius: 4, y: 3, opacity: 0.1),
+        level4: MoonShadow(radius: 8, y: 8, opacity: 0.1),
+        level5: MoonShadow(radius: 14, y: 16, opacity: 0.1)
     )
 }

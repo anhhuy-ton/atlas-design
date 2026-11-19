@@ -12,7 +12,7 @@ public struct MoonSpinner: View {
 
     public init(
         size: MoonSpinnerSize = .medium,
-        color: KeyPath<MoonColorScheme, Color> = \.primary,
+        color: KeyPath<MoonColorScheme, Color> = \.onSurfaceVariant,
         accessibilityLabel: LocalizedStringKey = "Loading"
     ) {
         self.size = size

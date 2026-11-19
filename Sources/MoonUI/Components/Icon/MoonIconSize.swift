@@ -7,9 +7,9 @@ public enum MoonIconSize: Sendable, CaseIterable {
 
     public var points: CGFloat {
         switch self {
-        case .small: 18
-        case .medium: 24
-        case .large: 40
+        case .small: 16
+        case .medium: 20
+        case .large: 24
         }
     }
 }

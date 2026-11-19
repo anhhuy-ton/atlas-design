@@ -23,6 +23,16 @@ xcodebuild -scheme MoonUI -destination 'platform=iOS Simulator,name=iPhone 17' b
 
 `swift build` targets macOS. Use `xcodebuild` to verify iOS-only APIs.
 
+Gallery app (regenerate the project after adding or removing Gallery files):
+
+```bash
+cd Gallery && xcodegen generate
+```
+
+```bash
+xcodebuild -project Gallery/Gallery.xcodeproj -scheme Gallery -destination 'platform=iOS Simulator,name=iPhone 17' build
+```
+
 ## Hard Rules
 
 ### No comments
@@ -68,12 +78,27 @@ Sources/MoonUI/
 ├── Extensions/          TypeName+Feature.swift for Foundation/SwiftUI types
 └── Resources/           assets, declared in Package.swift resources
 Tests/MoonUITests/       mirrors Sources/MoonUI folder by folder
+Gallery/                 iOS showcase app, depends on MoonUI as a local package
+├── project.yml          XcodeGen spec; Gallery.xcodeproj is generated from it
+└── Sources/
+    ├── App/             GalleryApp, GalleryRootView
+    ├── Navigation/      GalleryComponent, GalleryAppearance
+    ├── Views/           GalleryScreen, GallerySection
+    └── Screens/         ComponentListView, ComponentScreen, Components/<Name>Gallery
 ```
 
 - One folder per component under `Components/`, holding the view, its style, configuration, and variants.
 - No `Utils`, `Helpers`, `Common`, `Shared`, `Misc`, or similar catch-all folders.
 - Add a new top-level folder only for a single, clearly named responsibility.
 - Tests mirror source paths: `Sources/MoonUI/Coordinator/X.swift` → `Tests/MoonUITests/Coordinator/XTests.swift`.
+- Every new component gets a `GalleryComponent` case and a `Screens/Components/<Name>Gallery.swift` screen showing all variants and states. Gallery code follows the same rules as the library.
+
+## Visual Style
+
+- Tokens use Material 3 names (`primary`, `surfaceContainerHigh`, `bodyLarge`, `level2`, ...).
+- Components look like shadcn/ui: 8pt rounded rectangles (`shapes.small`) for controls, 12pt (`shapes.medium`) for cards, neutral `outlineVariant` borders, soft shadows, label above inputs, 3pt focus ring (`stroke.ring` at `stateLayer.focusRing`), disabled controls at `stateLayer.disabled` opacity.
+- Variant names stay Material: button `filled, tonal, outlined, text, elevated`; card `elevated, filled, outlined`; text field `filled, outlined`.
+- Default control height is 44pt (Apple's minimum touch target); buttons also have `small` 36 and `large` 52.
 
 ## Components
 

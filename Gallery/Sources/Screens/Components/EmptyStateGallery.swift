@@ -1,0 +1,35 @@
+import MoonUI
+import SwiftUI
+
+struct EmptyStateGallery: View {
+    private static let refreshDuration: Duration = .seconds(2)
+
+    @State private var isRefreshing = false
+
+    var body: some View {
+        GallerySection("With message and action") {
+            if isRefreshing {
+                MoonSpinner()
+                    .frame(maxWidth: .infinity)
+            } else {
+                MoonEmptyState(
+                    systemImage: "tray",
+                    title: "No messages",
+                    message: "New messages will appear here.",
+                    action: MoonEmptyStateAction("Refresh", variant: .tonal) { refresh() }
+                )
+            }
+        }
+        GallerySection("Title only") {
+            MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
+        }
+    }
+
+    private func refresh() {
+        isRefreshing = true
+        Task {
+            try? await Task.sleep(for: Self.refreshDuration)
+            isRefreshing = false
+        }
+    }
+}

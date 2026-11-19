@@ -13,7 +13,7 @@ public struct MoonCard<Content: View>: View {
 
     public var body: some View {
         content
-            .padding(theme.spacing.medium)
+            .padding(theme.spacing.large)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(background)
     }

@@ -3,9 +3,9 @@ import Testing
 
 struct MoonSpinnerSizeTests {
     @Test func diametersGrowWithSize() {
-        #expect(MoonSpinnerSize.small.diameter == 24)
-        #expect(MoonSpinnerSize.medium.diameter == 48)
-        #expect(MoonSpinnerSize.large.diameter == 64)
+        #expect(MoonSpinnerSize.small.diameter == 16)
+        #expect(MoonSpinnerSize.medium.diameter == 24)
+        #expect(MoonSpinnerSize.large.diameter == 32)
     }
 
     @Test func lineWidthFitsInsideDiameter() {

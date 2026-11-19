@@ -7,17 +7,17 @@ public enum MoonSpinnerSize: Sendable, CaseIterable {
 
     public var diameter: CGFloat {
         switch self {
-        case .small: 24
-        case .medium: 48
-        case .large: 64
+        case .small: 16
+        case .medium: 24
+        case .large: 32
         }
     }
 
     public var lineWidth: CGFloat {
         switch self {
-        case .small: 3
-        case .medium: 4
-        case .large: 6
+        case .small: 2
+        case .medium: 2
+        case .large: 3
         }
     }
 }
