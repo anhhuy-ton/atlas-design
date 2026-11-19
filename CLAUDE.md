@@ -18,7 +18,7 @@ swift test
 ```
 
 ```bash
-xcodebuild -scheme MoonUI -destination 'platform=iOS Simulator,name=iPhone 16' build test
+xcodebuild -scheme MoonUI -destination 'platform=iOS Simulator,name=iPhone 17' build test
 ```
 
 `swift build` targets macOS. Use `xcodebuild` to verify iOS-only APIs.
@@ -53,14 +53,16 @@ Mandatory. Every file belongs to exactly one of these folders.
 ```
 Sources/MoonUI/
 ├── Foundation/
-│   ├── Tokens/          Colors, Typography, Spacing, Radius, Shadow
-│   └── Theme/           MoonTheme, theme EnvironmentKey, View+Theme
+│   ├── Tokens/          Color, Typography, Shape, Spacing, Elevation, State, Stroke (Material 3 names)
+│   └── Theme/           MoonTheme, theme EnvironmentKey, View+MoonTheme
 ├── Components/
 │   ├── Button/          MoonButton, MoonButtonStyle, MoonButtonVariant
 │   ├── Text/
 │   ├── TextField/
 │   ├── Icon/
-│   └── Card/
+│   ├── Card/
+│   ├── Spinner/
+│   └── EmptyState/
 ├── Modifiers/           reusable ViewModifiers and their View extensions
 ├── Coordinator/         Coordinator, CoordinatorView, Presentation types
 ├── Extensions/          TypeName+Feature.swift for Foundation/SwiftUI types
