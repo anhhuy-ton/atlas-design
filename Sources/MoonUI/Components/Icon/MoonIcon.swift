@@ -30,6 +30,7 @@ public struct MoonIcon: View {
     private var icon: some View {
         Image(systemName: systemName)
             .font(.system(size: dimension))
+            .fontWeight(.semibold)
             .frame(width: dimension, height: dimension)
             .accessibilityHidden(accessibilityLabel == nil)
             .accessibilityLabel(accessibilityLabel.map { Text($0) } ?? Text(verbatim: systemName))
