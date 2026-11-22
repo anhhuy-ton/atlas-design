@@ -24,6 +24,11 @@ struct EmptyStateGallery: View {
             GallerySection("Title only") {
                 MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
             }
+            GallerySection("Custom image") {
+                MoonEmptyState(title: "All caught up", message: "Nothing left to review.") {
+                    MoonIcon(systemName: "checkmark.seal.fill", size: .large, color: \.primary)
+                }
+            }
         }
     }
 
