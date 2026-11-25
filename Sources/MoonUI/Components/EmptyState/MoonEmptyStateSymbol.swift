@@ -1,11 +1,11 @@
 import SwiftUI
 
 public struct MoonEmptyStateSymbol: View {
-    private static let baseSize: CGFloat = 40
+    private static let baseSize: CGFloat = 72
 
     @Environment(\.moonTheme) private var theme
     @Environment(\.moonColors) private var colors
-    @ScaledMetric private var size = MoonEmptyStateSymbol.baseSize
+    @ScaledMetric(relativeTo: .title) private var size = MoonEmptyStateSymbol.baseSize
     private let systemName: String
 
     public init(systemName: String) {
@@ -13,11 +13,11 @@ public struct MoonEmptyStateSymbol: View {
     }
 
     public var body: some View {
-        MoonIcon(systemName: systemName, scale: .large, textStyle: .title1, color: \.label)
+        MoonIcon(systemName: systemName, textStyle: .title1, color: \.tint)
             .frame(width: size, height: size)
             .background(
-                RoundedRectangle(cornerRadius: theme.shapes.small)
-                    .fill(colors.tertiaryFill)
+                RoundedRectangle(cornerRadius: theme.shapes.extraLarge, style: .continuous)
+                    .fill(colors.tintFill)
             )
     }
 }

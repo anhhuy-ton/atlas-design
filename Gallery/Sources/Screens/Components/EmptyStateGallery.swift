@@ -10,14 +10,15 @@ struct EmptyStateGallery: View {
         GalleryScreen(.emptyState) {
             GallerySection("With message and action") {
                 if isRefreshing {
-                    MoonSpinner()
+                    ProgressView()
                         .frame(maxWidth: .infinity)
                 } else {
                     MoonEmptyState(
                         systemImage: "tray",
                         title: "No messages",
                         message: "New messages will appear here.",
-                        action: MoonButtonAction("Refresh", variant: .bordered) { refresh() }
+                        action: MoonButtonAction("Refresh") { refresh() },
+                        secondaryAction: MoonButtonAction("Notification settings") {}
                     )
                 }
             }

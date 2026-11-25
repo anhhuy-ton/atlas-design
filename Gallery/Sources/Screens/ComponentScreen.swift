@@ -10,7 +10,6 @@ struct ComponentScreen: View {
         case .button: ButtonGallery()
         case .textField: TextFieldGallery()
         case .card: CardGallery()
-        case .spinner: SpinnerGallery()
         case .emptyState: EmptyStateGallery()
         case .toast: ToastGallery()
         case .dialog: DialogGallery()

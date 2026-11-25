@@ -24,23 +24,26 @@ struct ToastGallery: View {
                         toast = MoonToast(
                             "Message archived",
                             systemImage: "archivebox",
-                            action: MoonButtonAction("Undo", variant: .bordered) { undoCount += 1 }
+                            action: MoonButtonAction("Undo") { undoCount += 1 }
                         )
                     }
                 }
             }
-            GallerySection("Error") {
-                MoonButton("Show error", variant: .bordered) {
-                    toast = MoonToast(
-                        "Upload failed",
-                        message: "Check your connection and try again.",
-                        systemImage: "exclamationmark.triangle",
-                        variant: .error
-                    )
+            GallerySection("Status") {
+                VStack(alignment: .leading, spacing: theme.spacing.small) {
+                    MoonButton("Success", variant: .bordered) {
+                        toast = MoonToast("Backup complete", message: "2,418 items saved.", variant: .success)
+                    }
+                    MoonButton("Warning", variant: .bordered) {
+                        toast = MoonToast("Storage almost full", message: "Free up space to keep syncing.", variant: .warning)
+                    }
+                    MoonButton("Error", variant: .bordered, role: .destructive) {
+                        toast = MoonToast("Upload failed", message: "Check your connection and try again.", variant: .error)
+                    }
                 }
             }
             GallerySection("Undo tapped \(undoCount) times") {
-                MoonText("Toasts close after 4 seconds or when swiped down.", style: .subheadline, color: \.secondaryLabel)
+                MoonText("Toasts close after 4 seconds or when swiped up.", style: .subheadline, color: \.secondaryLabel)
             }
         }
         .moonToast($toast)

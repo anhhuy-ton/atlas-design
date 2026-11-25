@@ -9,6 +9,15 @@ struct MoonDialogTests {
         #expect(dialog.isDismissible)
         #expect(dialog.secondaryAction == nil)
         #expect(dialog.message == nil)
+        #expect(dialog.systemImage == nil)
+    }
+
+    @Test func symbolFollowsPrimaryRole() {
+        let neutral = MoonDialog("Saved", primaryAction: MoonButtonAction("OK") {})
+        let destructive = MoonDialog("Delete?", primaryAction: MoonButtonAction("Delete", role: .destructive) {})
+
+        #expect(neutral.symbolColor == \MoonColors.tint)
+        #expect(destructive.symbolColor == \MoonColors.destructive)
     }
 
     @Test func eachDialogHasItsOwnIdentity() {

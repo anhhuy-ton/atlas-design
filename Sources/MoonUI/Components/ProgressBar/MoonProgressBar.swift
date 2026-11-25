@@ -1,6 +1,7 @@
 import SwiftUI
 
 public struct MoonProgressBar: View {
+    @Environment(\.moonTheme) private var theme
     @Environment(\.moonColors) private var colors
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let value: Int
@@ -24,18 +25,18 @@ public struct MoonProgressBar: View {
         GeometryReader { proxy in
             let width = proxy.size.width
             ZStack(alignment: .leading) {
-                Capsule().fill(colors.secondaryGroupedBackground)
+                Capsule().fill(colors.quaternaryFill)
                 Capsule()
                     .fill(colors[keyPath: tint])
                     .frame(width: width * Self.fraction(value, of: total))
                 if let passMark {
                     Rectangle()
                         .fill(colors.secondaryLabel)
-                        .frame(width: MoonProgressBarMetrics.passMarkWidth, height: MoonProgressBarMetrics.passMarkHeight)
-                        .offset(x: width * Self.fraction(passMark, of: total) - MoonProgressBarMetrics.passMarkWidth / 2)
+                        .frame(width: theme.stroke.thin, height: MoonProgressBarMetrics.passMarkHeight)
+                        .offset(x: width * Self.fraction(passMark, of: total) - theme.stroke.thin / 2)
                 }
             }
-            .animation(MoonMotion.standard.animation(\.standard, reduceMotion: reduceMotion), value: value)
+            .animation(theme.motion.animation(\.standard, reduceMotion: reduceMotion), value: value)
         }
         .frame(height: MoonProgressBarMetrics.trackHeight)
         .padding(.vertical, MoonProgressBarMetrics.verticalInset)

@@ -9,25 +9,26 @@ struct MoonToastModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .overlay(alignment: .bottom) {
+            .overlay(alignment: .top) {
                 if let toast {
                     MoonToastView(toast: toast) { perform(toast.action) }
-                        .padding(theme.spacing.medium)
+                        .padding(.horizontal, theme.spacing.medium)
+                        .padding(.top, theme.spacing.small)
                         .simultaneousGesture(dismissGesture)
                         .transition(transition)
                         .task(id: toast.id) { await autoDismiss(toast) }
                 }
             }
-            .animation(.snappy, value: toast?.id)
+            .animation(theme.motion.animation(\.playful, reduceMotion: reduceMotion), value: toast?.id)
     }
 
     private var transition: AnyTransition {
-        reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity)
+        reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity)
     }
 
     private var dismissGesture: some Gesture {
         DragGesture().onEnded { value in
-            if value.translation.height > Self.dismissDragDistance {
+            if value.translation.height < -Self.dismissDragDistance {
                 toast = nil
             }
         }

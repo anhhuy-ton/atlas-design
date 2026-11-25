@@ -10,15 +10,18 @@ public extension View {
     VStack(spacing: 0) {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             VStack(spacing: 12) {
+                MoonToastView(toast: MoonToast("Changes saved"), onAction: {})
                 MoonToastView(
-                    toast: MoonToast("Event created", message: "Sunday, December 3 at 9:00 AM", systemImage: "checkmark.circle", action: MoonButtonAction("Undo", variant: .bordered) {}),
+                    toast: MoonToast("Message archived", systemImage: "archivebox", action: MoonButtonAction("Undo") {}),
                     onAction: {}
                 )
-                MoonToastView(toast: MoonToast("Upload failed", systemImage: "exclamationmark.triangle", variant: .error), onAction: {})
+                ForEach([MoonToastVariant.success, .warning, .error], id: \.self) { variant in
+                    MoonToastView(toast: MoonToast("Upload \(String(describing: variant))", message: "Details about what happened.", variant: variant), onAction: {})
+                }
             }
             .padding()
             .frame(maxWidth: .infinity)
-            .moonBackground(\.secondaryGroupedBackground)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

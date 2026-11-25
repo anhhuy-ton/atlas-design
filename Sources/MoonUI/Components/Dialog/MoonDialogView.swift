@@ -1,8 +1,8 @@
 import SwiftUI
 
 struct MoonDialogView: View {
-    private static let maxWidth: CGFloat = 512
-    private static let hiddenScale: CGFloat = 0.95
+    private static let maxWidth: CGFloat = 340
+    private static let hiddenScale: CGFloat = 0.9
 
     @Environment(\.moonTheme) private var theme
     @Environment(\.moonColors) private var colors
@@ -21,72 +21,56 @@ struct MoonDialogView: View {
             card
                 .scaleEffect(isVisible || reduceMotion ? 1 : Self.hiddenScale)
                 .opacity(isVisible ? 1 : 0)
-                .padding(theme.spacing.medium)
+                .padding(theme.spacing.large)
         }
         .onAppear {
-            withAnimation(.snappy) { isVisible = true }
+            withAnimation(animation) { isVisible = true }
         }
     }
 
+    private var animation: Animation? {
+        theme.motion.animation(\.playful, reduceMotion: reduceMotion)
+    }
+
     private var card: some View {
-        VStack(alignment: .leading, spacing: theme.spacing.large) {
-            VStack(alignment: .leading, spacing: theme.spacing.small) {
-                Text(verbatim: String(localized: dialog.title))
-                    .moonTextStyle(.headline)
-                    .foregroundColor(colors.label)
+        VStack(spacing: theme.spacing.large) {
+            VStack(spacing: theme.spacing.small) {
+                if let systemImage = dialog.systemImage {
+                    MoonIcon(systemName: systemImage, scale: .large, textStyle: .title1, color: dialog.symbolColor)
+                        .padding(.bottom, theme.spacing.extraSmall)
+                }
+                MoonText(verbatim: String(localized: dialog.title), style: .title3)
                 if let message = dialog.message {
-                    Text(verbatim: String(localized: message))
-                        .moonTextStyle(.subheadline)
-                        .foregroundColor(colors.secondaryLabel)
+                    MoonText(verbatim: String(localized: message), color: \.secondaryLabel)
                 }
             }
-            footer
+            .multilineTextAlignment(.center)
+            actions
         }
         .padding(theme.spacing.large)
-        .frame(maxWidth: Self.maxWidth, alignment: .leading)
-        .background(cardBackground)
+        .frame(maxWidth: Self.maxWidth)
+        .background(
+            RoundedRectangle(cornerRadius: theme.shapes.extraLarge, style: .continuous)
+                .fill(colors.secondaryGroupedBackground)
+                .moonElevation(\.floating)
+        )
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
     }
 
-    private var footer: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: theme.spacing.small) {
-                Spacer(minLength: 0)
-                secondaryButton
-                primaryButton
+    private var actions: some View {
+        VStack(spacing: theme.spacing.small) {
+            button(for: dialog.primaryAction, variant: .prominent)
+            if let secondaryAction = dialog.secondaryAction {
+                button(for: secondaryAction, variant: .plain)
             }
-            VStack(alignment: .trailing, spacing: theme.spacing.small) {
-                primaryButton
-                secondaryButton
-            }
-            .frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
 
-    private var primaryButton: some View {
-        button(for: dialog.primaryAction)
-    }
-
-    @ViewBuilder
-    private var secondaryButton: some View {
-        if let secondaryAction = dialog.secondaryAction {
-            button(for: secondaryAction)
-        }
-    }
-
-    private func button(for action: MoonButtonAction) -> some View {
-        MoonButton(action.title, variant: action.variant, role: action.role) {
+    private func button(for action: MoonButtonAction, variant: MoonButtonVariant) -> some View {
+        MoonButton(action.title, variant: variant, role: action.role, isFullWidth: true) {
             close(then: action.handler)
         }
-    }
-
-    private var cardBackground: some View {
-        let shape = RoundedRectangle(cornerRadius: theme.shapes.medium)
-        return shape
-            .fill(colors.groupedBackground)
-            .overlay(shape.strokeBorder(colors.separator, lineWidth: theme.stroke.thin))
-            .moonElevation(\.floating)
     }
 
     private func dismissFromScrim() {
@@ -95,7 +79,7 @@ struct MoonDialogView: View {
     }
 
     private func close(then handler: @escaping () -> Void) {
-        withAnimation(.snappy) {
+        withAnimation(theme.motion.animation(\.standard, reduceMotion: reduceMotion)) {
             isVisible = false
         } completion: {
             onDismiss()
@@ -109,8 +93,9 @@ struct MoonDialogView: View {
         dialog: MoonDialog(
             "Delete project?",
             message: "This permanently deletes the project and its files.",
-            primaryAction: MoonButtonAction("Delete") {},
-            secondaryAction: MoonButtonAction("Cancel", variant: .bordered) {}
+            systemImage: "trash",
+            primaryAction: MoonButtonAction("Delete", role: .destructive) {},
+            secondaryAction: MoonButtonAction("Cancel", role: .cancel) {}
         ),
         onDismiss: {}
     )

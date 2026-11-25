@@ -4,7 +4,6 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
     case button
     case textField
     case card
-    case spinner
     case emptyState
     case toast
     case dialog
@@ -21,7 +20,6 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .button: "Button"
         case .textField: "TextField"
         case .card: "Card"
-        case .spinner: "Spinner"
         case .emptyState: "EmptyState"
         case .toast: "Toast"
         case .dialog: "Dialog"
@@ -38,7 +36,6 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .button: "rectangle.and.hand.point.up.left"
         case .textField: "character.cursor.ibeam"
         case .card: "rectangle.on.rectangle"
-        case .spinner: "circle.dashed"
         case .emptyState: "tray"
         case .toast: "text.bubble"
         case .dialog: "macwindow"

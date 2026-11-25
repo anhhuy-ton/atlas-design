@@ -14,14 +14,16 @@ struct DialogGallery: View {
                         dialog = MoonDialog(
                             "Delete project?",
                             message: "This permanently deletes the project and all of its files.",
-                            primaryAction: MoonButtonAction("Delete") { lastResult = "Delete" },
-                            secondaryAction: MoonButtonAction("Cancel", variant: .bordered) { lastResult = "Cancel" }
+                            systemImage: "trash",
+                            primaryAction: MoonButtonAction("Delete", role: .destructive) { lastResult = "Delete" },
+                            secondaryAction: MoonButtonAction("Cancel", role: .cancel) { lastResult = "Cancel" }
                         )
                     }
                     MoonButton("Single action", variant: .bordered) {
                         dialog = MoonDialog(
                             "Update installed",
                             message: "Restart the app to use the new version.",
+                            systemImage: "arrow.down.circle",
                             primaryAction: MoonButtonAction("Got it") { lastResult = "Got it" }
                         )
                     }
@@ -30,7 +32,7 @@ struct DialogGallery: View {
                             "Accept terms",
                             message: "Tapping outside does nothing; choose an option.",
                             primaryAction: MoonButtonAction("Accept") { lastResult = "Accept" },
-                            secondaryAction: MoonButtonAction("Decline", variant: .plain) { lastResult = "Decline" },
+                            secondaryAction: MoonButtonAction("Decline") { lastResult = "Decline" },
                             isDismissible: false
                         )
                     }
