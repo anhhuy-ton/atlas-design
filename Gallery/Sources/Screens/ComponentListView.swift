@@ -7,10 +7,7 @@ struct ComponentListView: View {
     var body: some View {
         List(GalleryComponent.allCases) { component in
             NavigationLink(value: component) {
-                HStack {
-                    MoonIcon(systemName: component.systemImage, color: \.tint)
-                    MoonText(verbatim: component.title)
-                }
+                MoonListRow(LocalizedStringKey(component.title), systemImage: component.systemImage, tileColor: component.tileColor)
             }
         }
         .navigationTitle("MoonUI")

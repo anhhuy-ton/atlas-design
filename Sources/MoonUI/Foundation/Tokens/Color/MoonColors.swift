@@ -44,9 +44,11 @@ public struct MoonColors: Sendable, Equatable {
     public let infoFill: Color
 
     public let scrim: Color
+    private let fillOpacity: Double
 
     init(theme: MoonTheme, appearance: ColorScheme) {
         let fillOpacity = appearance == .dark ? Self.darkFillOpacity : Self.lightFillOpacity
+        self.fillOpacity = fillOpacity
         tint = theme.tint
         onTint = theme.onTint
         tintFill = theme.tint.opacity(fillOpacity)
@@ -59,5 +61,9 @@ public struct MoonColors: Sendable, Equatable {
         destructiveFill = theme.status.destructive.opacity(fillOpacity)
         infoFill = theme.status.info.opacity(fillOpacity)
         scrim = Color.black.opacity(appearance == .dark ? Self.darkScrimOpacity : Self.lightScrimOpacity)
+    }
+
+    public func softFill(_ color: Color) -> Color {
+        color.opacity(fillOpacity)
     }
 }
