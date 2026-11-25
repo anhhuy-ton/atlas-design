@@ -22,7 +22,7 @@ struct MoonStyledButton: View {
     var body: some View {
         configuration.label
             .moonTextStyle(metrics.textStyle, weight: metrics.weight)
-            .lineLimit(1)
+            .multilineTextAlignment(.center)
             .foregroundStyle(contentColor)
             .tint(contentColor)
             .padding(.horizontal, isIconOnly ? 0 : metrics.horizontalPadding)

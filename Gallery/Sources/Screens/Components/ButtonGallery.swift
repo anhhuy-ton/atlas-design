@@ -18,14 +18,14 @@ struct ButtonGallery: View {
                 }
             }
             GallerySection("Destructive role") {
-                HStack(spacing: theme.spacing.small) {
+                MoonFlowLayout(spacing: theme.spacing.small) {
                     ForEach(MoonButtonVariant.allCases, id: \.self) { variant in
                         MoonButton("Delete", variant: variant, role: .destructive) { tapCount += 1 }
                     }
                 }
             }
             GallerySection("Control sizes") {
-                HStack(spacing: theme.spacing.small) {
+                MoonFlowLayout(spacing: theme.spacing.small) {
                     MoonButton("Small", variant: .bordered) { tapCount += 1 }
                         .controlSize(.small)
                     MoonButton("Regular", variant: .bordered) { tapCount += 1 }
@@ -34,13 +34,13 @@ struct ButtonGallery: View {
                 }
             }
             GallerySection("With icon") {
-                HStack(spacing: theme.spacing.small) {
+                MoonFlowLayout(spacing: theme.spacing.small) {
                     MoonButton("Add item", systemImage: "plus") { tapCount += 1 }
                     MoonButton("Share", systemImage: "square.and.arrow.up", variant: .bordered) { tapCount += 1 }
                 }
             }
             GallerySection("Icon only") {
-                HStack(spacing: theme.spacing.small) {
+                MoonFlowLayout(spacing: theme.spacing.small) {
                     MoonButton(systemImage: "gearshape", accessibilityLabel: "Settings", variant: .bordered) { tapCount += 1 }
                         .controlSize(.small)
                     MoonButton(systemImage: "gearshape", accessibilityLabel: "Settings", variant: .bordered) { tapCount += 1 }
@@ -62,7 +62,7 @@ struct ButtonGallery: View {
                     .controlSize(.large)
             }
             GallerySection("Disabled") {
-                HStack(spacing: theme.spacing.small) {
+                MoonFlowLayout(spacing: theme.spacing.small) {
                     ForEach(MoonButtonVariant.allCases, id: \.self) { variant in
                         MoonButton(LocalizedStringKey("\(variant)".capitalized), variant: variant) {}
                             .disabled(true)

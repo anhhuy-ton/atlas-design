@@ -2,6 +2,7 @@ import SwiftUI
 
 public struct MoonListRow<Leading: View>: View {
     @Environment(\.moonTheme) private var theme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let title: LocalizedStringKey
     private let subtitle: LocalizedStringKey?
     private let accessory: MoonListRowAccessory
@@ -47,7 +48,7 @@ public struct MoonListRow<Leading: View>: View {
     }
 
     private var label: some View {
-        HStack(spacing: theme.spacing.medium) {
+        labelLayout {
             leading
             VStack(alignment: .leading, spacing: 0) {
                 MoonText(title)
@@ -56,6 +57,12 @@ public struct MoonListRow<Leading: View>: View {
                 }
             }
         }
+    }
+
+    private var labelLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: theme.spacing.small))
+            : AnyLayout(HStackLayout(spacing: theme.spacing.medium))
     }
 
     @ViewBuilder
