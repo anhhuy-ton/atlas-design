@@ -19,10 +19,10 @@ struct FlowLayoutGallery: View {
     private func tagRow(spacing: CGFloat) -> some View {
         MoonFlowLayout(spacing: spacing) {
             ForEach(tags, id: \.self) { tag in
-                MoonText(LocalizedStringKey(tag), style: \.labelLarge, color: \.onSecondaryContainer)
+                MoonText(LocalizedStringKey(tag), style: .subheadline, color: \.tint)
                     .padding(.horizontal, theme.spacing.small)
                     .padding(.vertical, theme.spacing.extraSmall)
-                    .moonBackground(\.secondaryContainer)
+                    .moonBackground(\.tintFill)
                     .clipShape(Capsule())
             }
         }

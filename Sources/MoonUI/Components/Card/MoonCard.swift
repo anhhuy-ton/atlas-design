@@ -2,7 +2,7 @@ import SwiftUI
 
 public struct MoonCard<Content: View>: View {
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     private let variant: MoonCardVariant
     private let content: Content
 
@@ -34,14 +34,14 @@ public struct MoonCard<Content: View>: View {
                 ForEach(MoonCardVariant.allCases, id: \.self) { variant in
                     MoonCard(variant: variant) {
                         VStack(alignment: .leading, spacing: 4) {
-                            MoonText(verbatim: "\(variant)".capitalized, style: \.titleMedium)
-                            MoonText("Supporting content for the card.", style: \.bodyMedium, color: \.onSurfaceVariant)
+                            MoonText(verbatim: "\(variant)".capitalized, style: .headline)
+                            MoonText("Supporting content for the card.", style: .subheadline, color: \.secondaryLabel)
                         }
                     }
                 }
             }
             .padding()
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

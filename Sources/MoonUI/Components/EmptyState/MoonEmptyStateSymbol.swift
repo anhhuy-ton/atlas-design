@@ -4,7 +4,7 @@ public struct MoonEmptyStateSymbol: View {
     private static let baseSize: CGFloat = 40
 
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @ScaledMetric private var size = MoonEmptyStateSymbol.baseSize
     private let systemName: String
 
@@ -13,11 +13,11 @@ public struct MoonEmptyStateSymbol: View {
     }
 
     public var body: some View {
-        MoonIcon(systemName: systemName, size: .large, color: \.onSurface)
+        MoonIcon(systemName: systemName, size: .large, color: \.label)
             .frame(width: size, height: size)
             .background(
                 RoundedRectangle(cornerRadius: theme.shapes.small)
-                    .fill(colors.surfaceContainerHighest)
+                    .fill(colors.tertiaryFill)
             )
     }
 }
@@ -28,7 +28,7 @@ public struct MoonEmptyStateSymbol: View {
             MoonEmptyStateSymbol(systemName: "tray")
                 .padding()
                 .frame(maxWidth: .infinity)
-                .moonBackground(\.surface)
+                .moonBackground(\.groupedBackground)
                 .environment(\.colorScheme, appearance)
         }
     }

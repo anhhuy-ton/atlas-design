@@ -1,10 +1,10 @@
 import SwiftUI
 
 struct MoonTextStyleModifier: ViewModifier {
-    @Environment(\.moonTheme) private var theme
-    let style: KeyPath<MoonTypography, MoonTextStyle>
+    let style: MoonTextStyle
+    let weight: Font.Weight?
 
     func body(content: Content) -> some View {
-        content.modifier(MoonScaledTextModifier(style: theme.typography[keyPath: style]))
+        content.font(style.font(weight: weight))
     }
 }

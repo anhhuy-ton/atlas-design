@@ -18,7 +18,7 @@ public extension View {
             }
             .padding()
             .frame(maxWidth: .infinity)
-            .moonBackground(\.surfaceContainer)
+            .moonBackground(\.secondaryGroupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

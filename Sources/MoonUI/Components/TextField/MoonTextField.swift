@@ -6,7 +6,7 @@ public struct MoonTextField: View {
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @FocusState private var isFocused: Bool
     @ScaledMetric private var height = MoonTextField.baseHeight
     @Binding private var text: String
@@ -34,20 +34,19 @@ public struct MoonTextField: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: theme.spacing.small) {
-            MoonText(label, style: \.labelLarge, color: isError ? \.error : \.onSurface)
+            MoonText(label, style: .subheadline, color: isError ? \.destructive : \.label)
             field
             if let supportingText {
-                MoonText(supportingText, style: \.bodyMedium, color: isError ? \.error : \.onSurfaceVariant)
+                MoonText(supportingText, style: .subheadline, color: isError ? \.destructive : \.secondaryLabel)
             }
         }
-        .opacity(isEnabled ? 1 : theme.stateLayer.disabled)
     }
 
     private var field: some View {
         TextField("", text: $text, prompt: prompt)
-            .moonTextStyle(\.bodyLarge)
-            .foregroundColor(colors.onSurface)
-            .tint(colors.primary)
+            .moonTextStyle(.body)
+            .foregroundColor(colors.label)
+            .tint(colors.tint)
             .focused($isFocused)
             .accessibilityLabel(Text(label))
             .padding(.horizontal, Self.horizontalPadding)
@@ -59,7 +58,7 @@ public struct MoonTextField: View {
     }
 
     private var prompt: Text? {
-        placeholder.map { Text(verbatim: String(localized: $0)).foregroundColor(colors.onSurfaceVariant) }
+        placeholder.map { Text(verbatim: String(localized: $0)).foregroundColor(colors.secondaryLabel) }
     }
 
     private var shape: RoundedRectangle {
@@ -70,30 +69,30 @@ public struct MoonTextField: View {
         shape
             .fill(containerColor)
             .overlay(shape.strokeBorder(borderColor, lineWidth: theme.stroke.thin))
-            .moonElevation(variant == .outlined ? \.level1 : \.level0)
+            .moonElevation(variant == .outlined ? \.none : \.none)
     }
 
     private var focusRing: some View {
-        RoundedRectangle(cornerRadius: theme.shapes.small + theme.stroke.ring / 2)
-            .stroke(accentColor.opacity(isFocused ? theme.stateLayer.focusRing : 0), lineWidth: theme.stroke.ring)
-            .padding(-theme.stroke.ring / 2)
+        RoundedRectangle(cornerRadius: theme.shapes.small + theme.stroke.thick / 2)
+            .stroke(accentColor.opacity(isFocused ? 1 : 0), lineWidth: theme.stroke.thick)
+            .padding(-theme.stroke.thick / 2)
     }
 
     private var accentColor: Color {
-        isError ? colors.error : colors.primary
+        isError ? colors.destructive : colors.tint
     }
 
     private var containerColor: Color {
         switch variant {
-        case .outlined: colors.surface
-        case .filled: colors.surfaceContainerHighest
+        case .outlined: colors.groupedBackground
+        case .filled: colors.tertiaryFill
         }
     }
 
     private var borderColor: Color {
         if isError || isFocused { return accentColor }
         switch variant {
-        case .outlined: return colors.outlineVariant
+        case .outlined: return colors.separator
         case .filled: return .clear
         }
     }
@@ -110,7 +109,7 @@ public struct MoonTextField: View {
                     .disabled(true)
             }
             .padding()
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

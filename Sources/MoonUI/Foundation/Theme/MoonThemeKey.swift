@@ -1,5 +1,5 @@
 import SwiftUI
 
 struct MoonThemeKey: EnvironmentKey {
-    static let defaultValue = MoonTheme.oceanDepths
+    static let defaultValue = MoonTheme.standard
 }

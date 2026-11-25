@@ -23,9 +23,9 @@ public struct MoonEmptyState<Media: View>: View {
         VStack(spacing: theme.spacing.medium) {
             media
             VStack(spacing: theme.spacing.small) {
-                MoonText(title, style: \.titleMedium)
+                MoonText(title, style: .headline)
                 if let message {
-                    MoonText(message, style: \.bodyMedium, color: \.onSurfaceVariant)
+                    MoonText(message, style: .subheadline, color: \.secondaryLabel)
                 }
             }
             .multilineTextAlignment(.center)
@@ -50,10 +50,10 @@ public struct MoonEmptyState<Media: View>: View {
                 )
                 MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
                 MoonEmptyState(title: "All caught up", message: "Nothing left to review.") {
-                    MoonIcon(systemName: "checkmark.seal.fill", size: .large, color: \.primary)
+                    MoonIcon(systemName: "checkmark.seal.fill", size: .large, color: \.tint)
                 }
             }
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

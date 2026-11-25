@@ -40,7 +40,7 @@ struct ToastGallery: View {
                 }
             }
             GallerySection("Undo tapped \(undoCount) times") {
-                MoonText("Toasts close after 4 seconds or when swiped down.", style: \.bodyMedium, color: \.onSurfaceVariant)
+                MoonText("Toasts close after 4 seconds or when swiped down.", style: .subheadline, color: \.secondaryLabel)
             }
         }
         .moonToast($toast)

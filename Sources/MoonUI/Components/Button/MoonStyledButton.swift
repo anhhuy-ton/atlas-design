@@ -3,7 +3,7 @@ import SwiftUI
 struct MoonStyledButton: View {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @ScaledMetric private var height: CGFloat
     private let configuration: ButtonStyleConfiguration
     private let variant: MoonButtonVariant
@@ -25,14 +25,14 @@ struct MoonStyledButton: View {
 
     var body: some View {
         configuration.label
-            .moonTextStyle(\.labelLarge)
+            .moonTextStyle(.subheadline)
             .lineLimit(1)
             .foregroundColor(variant.contentColor(in: colors))
             .padding(.horizontal, isIconOnly ? 0 : size.horizontalPadding)
             .frame(minWidth: height, minHeight: height)
             .background(background)
             .contentShape(shape)
-            .opacity(isEnabled ? 1 : theme.stateLayer.disabled)
+            .opacity(configuration.isPressed ? theme.interaction.pressedOpacity : 1)
     }
 
     private var shape: RoundedRectangle {
@@ -42,12 +42,7 @@ struct MoonStyledButton: View {
     private var background: some View {
         shape
             .fill(variant.containerColor(in: colors))
-            .overlay(shape.fill(pressedColor))
             .overlay(shape.strokeBorder(variant.borderColor(in: colors), lineWidth: theme.stroke.thin))
             .moonElevation(variant.elevation)
-    }
-
-    private var pressedColor: Color {
-        variant.contentColor(in: colors).opacity(configuration.isPressed ? theme.stateLayer.pressed : 0)
     }
 }

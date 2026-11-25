@@ -3,30 +3,47 @@ import Testing
 @testable import MoonUI
 
 struct MoonThemeTests {
-    @Test func defaultEnvironmentThemeIsOceanDepths() {
-        #expect(EnvironmentValues().moonTheme == .oceanDepths)
+    @Test func defaultEnvironmentThemeIsStandard() {
+        #expect(EnvironmentValues().moonTheme == .standard)
     }
 
-    @Test func resolvesLightColorSchemeForLightAppearance() {
-        var environment = EnvironmentValues()
-        environment.colorScheme = .light
-
-        #expect(environment.moonColorScheme == .oceanDepthsLight)
-    }
-
-    @Test func resolvesDarkColorSchemeForDarkAppearance() {
-        var environment = EnvironmentValues()
-        environment.colorScheme = .dark
-
-        #expect(environment.moonColorScheme == .oceanDepthsDark)
+    @Test func standardThemeUsesAccentColorAndSystemStatus() {
+        #expect(MoonTheme.standard.tint == .accentColor)
+        #expect(MoonTheme.standard.onTint == .white)
+        #expect(MoonTheme.standard.status == .system)
     }
 
     @Test func injectedThemeReplacesDefault() {
-        let theme = MoonTheme(lightColorScheme: .oceanDepthsDark, darkColorScheme: .oceanDepthsLight)
         var environment = EnvironmentValues()
-        environment.moonTheme = theme
-        environment.colorScheme = .light
+        environment.moonTheme = .oceanDepths
 
-        #expect(environment.moonColorScheme == .oceanDepthsDark)
+        #expect(environment.moonColors.tint == MoonTheme.oceanDepths.tint)
+    }
+
+    @Test func tintFillIsSofterInLightThanDark() {
+        let light = MoonTheme.standard.colors(for: .light)
+        let dark = MoonTheme.standard.colors(for: .dark)
+
+        #expect(light.tintFill == Color.accentColor.opacity(0.15))
+        #expect(dark.tintFill == Color.accentColor.opacity(0.22))
+    }
+
+    @Test func statusFillsFollowStatusColors() {
+        let colors = MoonTheme.standard.colors(for: .light)
+
+        #expect(colors.destructive == MoonStatusColors.system.destructive)
+        #expect(colors.destructiveFill == MoonStatusColors.system.destructive.opacity(0.15))
+    }
+
+    @Test func scrimIsDarkerInDarkAppearance() {
+        #expect(MoonTheme.standard.colors(for: .light).scrim == Color.black.opacity(0.4))
+        #expect(MoonTheme.standard.colors(for: .dark).scrim == Color.black.opacity(0.6))
+    }
+
+    @Test func resolvedColorsFollowEnvironmentAppearance() {
+        var environment = EnvironmentValues()
+        environment.colorScheme = .dark
+
+        #expect(environment.moonColors == MoonTheme.standard.colors(for: .dark))
     }
 }

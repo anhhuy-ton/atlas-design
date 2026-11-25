@@ -1,31 +1,31 @@
 import SwiftUI
 
 public struct MoonText: View {
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     private let text: Text
-    private let style: KeyPath<MoonTypography, MoonTextStyle>
-    private let color: KeyPath<MoonColorScheme, Color>
+    private let style: MoonTextStyle
+    private let color: KeyPath<MoonColors, Color>
 
     public init(
         _ key: LocalizedStringKey,
-        style: KeyPath<MoonTypography, MoonTextStyle> = \.bodyLarge,
-        color: KeyPath<MoonColorScheme, Color> = \.onSurface
+        style: MoonTextStyle = .body,
+        color: KeyPath<MoonColors, Color> = \.label
     ) {
         self.init(text: Text(key), style: style, color: color)
     }
 
     public init(
         verbatim content: String,
-        style: KeyPath<MoonTypography, MoonTextStyle> = \.bodyLarge,
-        color: KeyPath<MoonColorScheme, Color> = \.onSurface
+        style: MoonTextStyle = .body,
+        color: KeyPath<MoonColors, Color> = \.label
     ) {
         self.init(text: Text(verbatim: content), style: style, color: color)
     }
 
     private init(
         text: Text,
-        style: KeyPath<MoonTypography, MoonTextStyle>,
-        color: KeyPath<MoonColorScheme, Color>
+        style: MoonTextStyle,
+        color: KeyPath<MoonColors, Color>
     ) {
         self.text = text
         self.style = style
@@ -43,17 +43,17 @@ public struct MoonText: View {
     VStack(spacing: 0) {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             VStack(alignment: .leading, spacing: 8) {
-                MoonText("Display Small", style: \.displaySmall)
-                MoonText("Headline Medium", style: \.headlineMedium)
-                MoonText("Title Large", style: \.titleLarge)
-                MoonText("Title Medium", style: \.titleMedium, color: \.primary)
-                MoonText("Body Large", style: \.bodyLarge)
-                MoonText("Body Medium", style: \.bodyMedium, color: \.onSurfaceVariant)
-                MoonText("Label Small", style: \.labelSmall, color: \.tertiary)
+                MoonText("Display Small", style: .largeTitle)
+                MoonText("Headline Medium", style: .title1)
+                MoonText("Title Large", style: .title2)
+                MoonText("Title Medium", style: .headline, color: \.tint)
+                MoonText("Body Large", style: .body)
+                MoonText("Body Medium", style: .subheadline, color: \.secondaryLabel)
+                MoonText("Label Small", style: .caption2, color: \.warning)
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

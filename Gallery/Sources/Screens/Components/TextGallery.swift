@@ -2,22 +2,22 @@ import MoonUI
 import SwiftUI
 
 struct TextGallery: View {
-    private static let roles: [(name: String, style: KeyPath<MoonTypography, MoonTextStyle>)] = [
-        ("displayLarge", \.displayLarge),
-        ("displayMedium", \.displayMedium),
-        ("displaySmall", \.displaySmall),
-        ("headlineLarge", \.headlineLarge),
-        ("headlineMedium", \.headlineMedium),
-        ("headlineSmall", \.headlineSmall),
-        ("titleLarge", \.titleLarge),
-        ("titleMedium", \.titleMedium),
-        ("titleSmall", \.titleSmall),
-        ("bodyLarge", \.bodyLarge),
-        ("bodyMedium", \.bodyMedium),
-        ("bodySmall", \.bodySmall),
-        ("labelLarge", \.labelLarge),
-        ("labelMedium", \.labelMedium),
-        ("labelSmall", \.labelSmall)
+    private static let roles: [(name: String, style: MoonTextStyle)] = [
+        ("displayLarge", .largeTitle),
+        ("displayMedium", .largeTitle),
+        ("displaySmall", .largeTitle),
+        ("headlineLarge", .title1),
+        ("headlineMedium", .title1),
+        ("headlineSmall", .title2),
+        ("titleLarge", .title2),
+        ("titleMedium", .headline),
+        ("titleSmall", .subheadline),
+        ("bodyLarge", .body),
+        ("bodyMedium", .subheadline),
+        ("bodySmall", .footnote),
+        ("labelLarge", .subheadline),
+        ("labelMedium", .caption1),
+        ("labelSmall", .caption2)
     ]
 
     var body: some View {
@@ -29,9 +29,9 @@ struct TextGallery: View {
             }
             GallerySection("Colors") {
                 MoonText("On surface")
-                MoonText("On surface variant", color: \.onSurfaceVariant)
-                MoonText("Primary", color: \.primary)
-                MoonText("Error", color: \.error)
+                MoonText("On surface variant", color: \.secondaryLabel)
+                MoonText("Primary", color: \.tint)
+                MoonText("Error", color: \.destructive)
             }
         }
     }

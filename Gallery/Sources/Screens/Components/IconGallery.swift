@@ -9,16 +9,16 @@ struct IconGallery: View {
             GallerySection("Sizes") {
                 HStack(spacing: theme.spacing.large) {
                     ForEach(MoonIconSize.allCases, id: \.self) { size in
-                        MoonIcon(systemName: "star.fill", size: size, color: \.primary)
+                        MoonIcon(systemName: "star.fill", size: size, color: \.tint)
                     }
                 }
             }
             GallerySection("Colors") {
                 HStack(spacing: theme.spacing.large) {
-                    MoonIcon(systemName: "heart.fill", color: \.primary)
-                    MoonIcon(systemName: "heart.fill", color: \.secondary)
-                    MoonIcon(systemName: "heart.fill", color: \.tertiary)
-                    MoonIcon(systemName: "heart.fill", color: \.error)
+                    MoonIcon(systemName: "heart.fill", color: \.tint)
+                    MoonIcon(systemName: "heart.fill", color: \.info)
+                    MoonIcon(systemName: "heart.fill", color: \.warning)
+                    MoonIcon(systemName: "heart.fill", color: \.destructive)
                     MoonIcon(systemName: "heart.fill")
                 }
             }

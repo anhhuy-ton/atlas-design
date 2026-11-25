@@ -15,9 +15,9 @@ struct SpinnerGallery: View {
             }
             GallerySection("Colors") {
                 HStack(spacing: theme.spacing.large) {
-                    MoonSpinner(size: .small, color: \.secondary)
-                    MoonSpinner(size: .small, color: \.tertiary)
-                    MoonSpinner(size: .small, color: \.error)
+                    MoonSpinner(size: .small, color: \.info)
+                    MoonSpinner(size: .small, color: \.warning)
+                    MoonSpinner(size: .small, color: \.destructive)
                 }
             }
         }

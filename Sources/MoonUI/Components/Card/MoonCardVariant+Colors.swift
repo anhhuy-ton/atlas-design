@@ -1,24 +1,24 @@
 import SwiftUI
 
 extension MoonCardVariant {
-    func containerColor(in colors: MoonColorScheme) -> Color {
+    func containerColor(in colors: MoonColors) -> Color {
         switch self {
-        case .elevated, .outlined: colors.surface
-        case .filled: colors.surfaceContainerHighest
+        case .elevated, .outlined: colors.groupedBackground
+        case .filled: colors.tertiaryFill
         }
     }
 
-    func borderColor(in colors: MoonColorScheme) -> Color {
+    func borderColor(in colors: MoonColors) -> Color {
         switch self {
-        case .elevated, .outlined: colors.outlineVariant
+        case .elevated, .outlined: colors.separator
         case .filled: .clear
         }
     }
 
     var elevation: KeyPath<MoonElevation, MoonShadow> {
         switch self {
-        case .elevated: \.level2
-        case .filled, .outlined: \.level0
+        case .elevated: \.none
+        case .filled, .outlined: \.none
         }
     }
 }

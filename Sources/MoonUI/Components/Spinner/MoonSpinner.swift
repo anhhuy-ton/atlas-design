@@ -4,15 +4,15 @@ public struct MoonSpinner: View {
     private static let arcLength: CGFloat = 0.75
     private static let rotationDuration: Double = 1
 
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @State private var isRotating = false
     private let size: MoonSpinnerSize
-    private let color: KeyPath<MoonColorScheme, Color>
+    private let color: KeyPath<MoonColors, Color>
     private let accessibilityLabel: LocalizedStringKey
 
     public init(
         size: MoonSpinnerSize = .medium,
-        color: KeyPath<MoonColorScheme, Color> = \.onSurfaceVariant,
+        color: KeyPath<MoonColors, Color> = \.secondaryLabel,
         accessibilityLabel: LocalizedStringKey = "Loading"
     ) {
         self.size = size
@@ -42,11 +42,11 @@ public struct MoonSpinner: View {
                 ForEach(MoonSpinnerSize.allCases, id: \.self) { size in
                     MoonSpinner(size: size)
                 }
-                MoonSpinner(color: \.tertiary)
+                MoonSpinner(color: \.warning)
             }
             .padding()
             .frame(maxWidth: .infinity)
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

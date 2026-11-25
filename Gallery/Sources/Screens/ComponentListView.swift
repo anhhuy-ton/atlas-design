@@ -8,7 +8,7 @@ struct ComponentListView: View {
         List(GalleryComponent.allCases) { component in
             NavigationLink(value: component) {
                 HStack {
-                    MoonIcon(systemName: component.systemImage, color: \.primary)
+                    MoonIcon(systemName: component.systemImage, color: \.tint)
                     MoonText(verbatim: component.title)
                 }
             }

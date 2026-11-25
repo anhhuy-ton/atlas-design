@@ -1,36 +1,36 @@
 import SwiftUI
 
 extension MoonButtonVariant {
-    func containerColor(in colors: MoonColorScheme) -> Color {
+    func containerColor(in colors: MoonColors) -> Color {
         switch self {
-        case .filled: colors.primary
-        case .tonal: colors.secondaryContainer
-        case .outlined: colors.surface
-        case .elevated: colors.surfaceContainerLow
+        case .filled: colors.tint
+        case .tonal: colors.tintFill
+        case .outlined: colors.groupedBackground
+        case .elevated: colors.secondaryBackground
         case .text: .clear
         }
     }
 
-    func contentColor(in colors: MoonColorScheme) -> Color {
+    func contentColor(in colors: MoonColors) -> Color {
         switch self {
-        case .filled: colors.onPrimary
-        case .tonal: colors.onSecondaryContainer
-        case .outlined, .text, .elevated: colors.onSurface
+        case .filled: colors.onTint
+        case .tonal: colors.tint
+        case .outlined, .text, .elevated: colors.label
         }
     }
 
-    func borderColor(in colors: MoonColorScheme) -> Color {
+    func borderColor(in colors: MoonColors) -> Color {
         switch self {
-        case .outlined: colors.outlineVariant
+        case .outlined: colors.separator
         case .filled, .tonal, .text, .elevated: .clear
         }
     }
 
     var elevation: KeyPath<MoonElevation, MoonShadow> {
         switch self {
-        case .filled, .tonal, .outlined: \.level1
-        case .elevated: \.level2
-        case .text: \.level0
+        case .filled, .tonal, .outlined: \.none
+        case .elevated: \.none
+        case .text: \.none
         }
     }
 }

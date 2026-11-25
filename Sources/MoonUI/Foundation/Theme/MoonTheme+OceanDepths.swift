@@ -1,6 +1,7 @@
+import SwiftUI
+
 public extension MoonTheme {
     static let oceanDepths = MoonTheme(
-        lightColorScheme: .oceanDepthsLight,
-        darkColorScheme: .oceanDepthsDark
+        tint: Color(light: Color(hex: 0x1F6B6B), dark: Color(hex: 0x85D3D2))
     )
 }

@@ -79,7 +79,7 @@ public struct MoonButton: View {
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

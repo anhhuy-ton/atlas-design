@@ -1,7 +1,7 @@
 import SwiftUI
 
 public extension View {
-    func moonTextStyle(_ style: KeyPath<MoonTypography, MoonTextStyle>) -> some View {
-        modifier(MoonTextStyleModifier(style: style))
+    func moonTextStyle(_ style: MoonTextStyle, weight: Font.Weight? = nil) -> some View {
+        modifier(MoonTextStyleModifier(style: style, weight: weight))
     }
 }

@@ -1,13 +1,21 @@
-import CoreGraphics
+import SwiftUI
 
 public struct MoonShadow: Sendable, Equatable {
+    public let color: Color
     public let radius: CGFloat
     public let y: CGFloat
-    public let opacity: Double
+    public let lightOpacity: Double
+    public let darkOpacity: Double
 
-    public init(radius: CGFloat, y: CGFloat, opacity: Double) {
+    public init(color: Color, radius: CGFloat, y: CGFloat, lightOpacity: Double, darkOpacity: Double) {
+        self.color = color
         self.radius = radius
         self.y = y
-        self.opacity = opacity
+        self.lightOpacity = lightOpacity
+        self.darkOpacity = darkOpacity
+    }
+
+    public func opacity(for appearance: ColorScheme) -> Double {
+        appearance == .dark ? darkOpacity : lightOpacity
     }
 }

@@ -2,7 +2,7 @@ import SwiftUI
 
 struct MoonBottomSheetContainer<Content: View>: View {
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @State private var contentHeight: CGFloat?
     private let title: LocalizedStringKey?
     private let message: LocalizedStringKey?
@@ -27,7 +27,7 @@ struct MoonBottomSheetContainer<Content: View>: View {
         .scrollBounceBehavior(.basedOnSize)
         .presentationDetents(detents)
         .presentationDragIndicator(.visible)
-        .presentationBackground(colors.surface)
+        .presentationBackground(colors.groupedBackground)
         .presentationCornerRadius(theme.shapes.large)
     }
 
@@ -36,10 +36,10 @@ struct MoonBottomSheetContainer<Content: View>: View {
         if title != nil || message != nil {
             VStack(alignment: .leading, spacing: theme.spacing.extraSmall) {
                 if let title {
-                    MoonText(title, style: \.titleMedium)
+                    MoonText(title, style: .headline)
                 }
                 if let message {
-                    MoonText(message, style: \.bodyMedium, color: \.onSurfaceVariant)
+                    MoonText(message, style: .subheadline, color: \.secondaryLabel)
                 }
             }
         }

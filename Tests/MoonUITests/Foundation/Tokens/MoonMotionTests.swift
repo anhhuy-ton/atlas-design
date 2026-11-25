@@ -1,19 +1,22 @@
+import SwiftUI
 import Testing
 @testable import MoonUI
 
 struct MoonMotionTests {
-    @Test func reduceMotionRemovesAnimations() {
-        #expect(MoonMotion.standard.press(reduceMotion: true) == nil)
-        #expect(MoonMotion.standard.settle(reduceMotion: true) == nil)
-    }
+    private let motion = MoonMotion.standard
 
     @Test func animationsPlayWithoutReduceMotion() {
-        #expect(MoonMotion.standard.press(reduceMotion: false) == MoonMotion.standard.press)
-        #expect(MoonMotion.standard.settle(reduceMotion: false) == MoonMotion.standard.settle)
+        #expect(motion.animation(\.press, reduceMotion: false) == motion.press)
+        #expect(motion.animation(\.standard, reduceMotion: false) == motion.standard)
+        #expect(motion.animation(\.playful, reduceMotion: false) == motion.playful)
     }
 
-    @Test func pressShrinksSlightly() {
-        #expect(MoonMotion.standard.pressScale < 1)
-        #expect(MoonMotion.standard.pressScale > 0.9)
+    @Test func reduceMotionRemovesPressFeedback() {
+        #expect(motion.animation(\.press, reduceMotion: true) == nil)
+    }
+
+    @Test func reduceMotionFallsBackToCrossfade() {
+        #expect(motion.animation(\.standard, reduceMotion: true) == motion.reduced)
+        #expect(motion.animation(\.playful, reduceMotion: true) == motion.reduced)
     }
 }

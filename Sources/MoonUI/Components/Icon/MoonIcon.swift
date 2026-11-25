@@ -1,16 +1,16 @@
 import SwiftUI
 
 public struct MoonIcon: View {
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @ScaledMetric private var dimension: CGFloat
     private let systemName: String
-    private let color: KeyPath<MoonColorScheme, Color>?
+    private let color: KeyPath<MoonColors, Color>?
     private let accessibilityLabel: LocalizedStringKey?
 
     public init(
         systemName: String,
         size: MoonIconSize = .medium,
-        color: KeyPath<MoonColorScheme, Color>? = \.onSurfaceVariant,
+        color: KeyPath<MoonColors, Color>? = \.secondaryLabel,
         accessibilityLabel: LocalizedStringKey? = nil
     ) {
         self.systemName = systemName
@@ -42,14 +42,14 @@ public struct MoonIcon: View {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             HStack(spacing: 16) {
                 ForEach(MoonIconSize.allCases, id: \.self) { size in
-                    MoonIcon(systemName: "star.fill", size: size, color: \.primary)
+                    MoonIcon(systemName: "star.fill", size: size, color: \.tint)
                 }
                 MoonIcon(systemName: "heart", accessibilityLabel: "Favorite")
-                MoonIcon(systemName: "exclamationmark.circle", color: \.error)
+                MoonIcon(systemName: "exclamationmark.circle", color: \.destructive)
             }
             .padding()
             .frame(maxWidth: .infinity)
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

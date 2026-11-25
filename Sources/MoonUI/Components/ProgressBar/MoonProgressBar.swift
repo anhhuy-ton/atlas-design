@@ -1,14 +1,14 @@
 import SwiftUI
 
 public struct MoonProgressBar: View {
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let value: Int
     private let total: Int
     private let passMark: Int?
-    private let tint: KeyPath<MoonColorScheme, Color>
+    private let tint: KeyPath<MoonColors, Color>
 
-    public init(value: Int, total: Int, passMark: Int? = nil, tint: KeyPath<MoonColorScheme, Color> = \.primary) {
+    public init(value: Int, total: Int, passMark: Int? = nil, tint: KeyPath<MoonColors, Color> = \.tint) {
         self.value = value
         self.total = total
         self.passMark = passMark
@@ -24,18 +24,18 @@ public struct MoonProgressBar: View {
         GeometryReader { proxy in
             let width = proxy.size.width
             ZStack(alignment: .leading) {
-                Capsule().fill(colors.surfaceContainer)
+                Capsule().fill(colors.secondaryGroupedBackground)
                 Capsule()
                     .fill(colors[keyPath: tint])
                     .frame(width: width * Self.fraction(value, of: total))
                 if let passMark {
                     Rectangle()
-                        .fill(colors.onSurfaceVariant)
+                        .fill(colors.secondaryLabel)
                         .frame(width: MoonProgressBarMetrics.passMarkWidth, height: MoonProgressBarMetrics.passMarkHeight)
                         .offset(x: width * Self.fraction(passMark, of: total) - MoonProgressBarMetrics.passMarkWidth / 2)
                 }
             }
-            .animation(MoonMotion.standard.settle(reduceMotion: reduceMotion), value: value)
+            .animation(MoonMotion.standard.animation(\.standard, reduceMotion: reduceMotion), value: value)
         }
         .frame(height: MoonProgressBarMetrics.trackHeight)
         .padding(.vertical, MoonProgressBarMetrics.verticalInset)
@@ -47,9 +47,9 @@ public struct MoonProgressBar: View {
 #Preview {
     VStack(spacing: MoonSpacing.standard.large) {
         MoonProgressBar(value: 120, total: 180)
-        MoonProgressBar(value: 25, total: 30, passMark: 27, tint: \.error)
+        MoonProgressBar(value: 25, total: 30, passMark: 27, tint: \.destructive)
         MoonProgressBar(value: 0, total: 0)
     }
     .padding(MoonSpacing.standard.medium)
-    .moonBackground(\.surface)
+    .moonBackground(\.groupedBackground)
 }

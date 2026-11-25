@@ -1,31 +1,31 @@
 import SwiftUI
 
 extension MoonToastVariant {
-    func containerColor(in colors: MoonColorScheme) -> Color {
+    func containerColor(in colors: MoonColors) -> Color {
         switch self {
-        case .standard: colors.surface
-        case .error: colors.errorContainer
+        case .standard: colors.groupedBackground
+        case .error: colors.destructiveFill
         }
     }
 
-    func contentColor(in colors: MoonColorScheme) -> Color {
+    func contentColor(in colors: MoonColors) -> Color {
         switch self {
-        case .standard: colors.onSurface
-        case .error: colors.onErrorContainer
+        case .standard: colors.label
+        case .error: colors.destructive
         }
     }
 
-    func supportingColor(in colors: MoonColorScheme) -> Color {
+    func supportingColor(in colors: MoonColors) -> Color {
         switch self {
-        case .standard: colors.onSurfaceVariant
-        case .error: colors.onErrorContainer
+        case .standard: colors.secondaryLabel
+        case .error: colors.destructive
         }
     }
 
-    func borderColor(in colors: MoonColorScheme) -> Color {
+    func borderColor(in colors: MoonColors) -> Color {
         switch self {
-        case .standard: colors.outlineVariant
-        case .error: colors.error
+        case .standard: colors.separator
+        case .error: colors.destructive
         }
     }
 }

@@ -4,7 +4,7 @@ struct MoonToastView: View {
     private static let maxWidth: CGFloat = 420
 
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     let toast: MoonToast
     let onAction: () -> Void
 
@@ -15,10 +15,10 @@ struct MoonToastView: View {
             }
             VStack(alignment: .leading, spacing: theme.spacing.extraSmall) {
                 Text(verbatim: String(localized: toast.title))
-                    .moonTextStyle(\.labelLarge)
+                    .moonTextStyle(.subheadline)
                 if let message = toast.message {
                     Text(verbatim: String(localized: message))
-                        .moonTextStyle(\.bodyMedium)
+                        .moonTextStyle(.subheadline)
                         .foregroundColor(toast.variant.supportingColor(in: colors))
                 }
             }
@@ -39,6 +39,6 @@ struct MoonToastView: View {
         return shape
             .fill(toast.variant.containerColor(in: colors))
             .overlay(shape.strokeBorder(toast.variant.borderColor(in: colors), lineWidth: theme.stroke.thin))
-            .moonElevation(\.level4)
+            .moonElevation(\.floating)
     }
 }

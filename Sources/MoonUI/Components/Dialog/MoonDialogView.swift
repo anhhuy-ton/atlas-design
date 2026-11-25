@@ -5,7 +5,7 @@ struct MoonDialogView: View {
     private static let hiddenScale: CGFloat = 0.95
 
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isVisible = false
     let dialog: MoonDialog
@@ -14,7 +14,7 @@ struct MoonDialogView: View {
     var body: some View {
         ZStack {
             colors.scrim
-                .opacity(isVisible ? theme.stateLayer.scrim : 0)
+                .opacity(isVisible ? 1 : 0)
                 .ignoresSafeArea()
                 .onTapGesture(perform: dismissFromScrim)
                 .accessibilityHidden(true)
@@ -32,12 +32,12 @@ struct MoonDialogView: View {
         VStack(alignment: .leading, spacing: theme.spacing.large) {
             VStack(alignment: .leading, spacing: theme.spacing.small) {
                 Text(verbatim: String(localized: dialog.title))
-                    .moonTextStyle(\.titleMedium)
-                    .foregroundColor(colors.onSurface)
+                    .moonTextStyle(.headline)
+                    .foregroundColor(colors.label)
                 if let message = dialog.message {
                     Text(verbatim: String(localized: message))
-                        .moonTextStyle(\.bodyMedium)
-                        .foregroundColor(colors.onSurfaceVariant)
+                        .moonTextStyle(.subheadline)
+                        .foregroundColor(colors.secondaryLabel)
                 }
             }
             footer
@@ -84,9 +84,9 @@ struct MoonDialogView: View {
     private var cardBackground: some View {
         let shape = RoundedRectangle(cornerRadius: theme.shapes.medium)
         return shape
-            .fill(colors.surface)
-            .overlay(shape.strokeBorder(colors.outlineVariant, lineWidth: theme.stroke.thin))
-            .moonElevation(\.level4)
+            .fill(colors.groupedBackground)
+            .overlay(shape.strokeBorder(colors.separator, lineWidth: theme.stroke.thin))
+            .moonElevation(\.floating)
     }
 
     private func dismissFromScrim() {
