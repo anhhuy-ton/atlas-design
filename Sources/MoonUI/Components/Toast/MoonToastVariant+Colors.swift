@@ -1,31 +1,21 @@
 import SwiftUI
 
 extension MoonToastVariant {
-    func containerColor(in colors: MoonColorScheme) -> Color {
+    var defaultSystemImage: String? {
         switch self {
-        case .standard: colors.surface
-        case .error: colors.errorContainer
+        case .standard: nil
+        case .success: "checkmark.circle.fill"
+        case .warning: "exclamationmark.triangle.fill"
+        case .error: "xmark.octagon.fill"
         }
     }
 
-    func contentColor(in colors: MoonColorScheme) -> Color {
+    var symbolColor: KeyPath<MoonColors, Color> {
         switch self {
-        case .standard: colors.onSurface
-        case .error: colors.onErrorContainer
-        }
-    }
-
-    func supportingColor(in colors: MoonColorScheme) -> Color {
-        switch self {
-        case .standard: colors.onSurfaceVariant
-        case .error: colors.onErrorContainer
-        }
-    }
-
-    func borderColor(in colors: MoonColorScheme) -> Color {
-        switch self {
-        case .standard: colors.outlineVariant
-        case .error: colors.error
+        case .standard: \.tint
+        case .success: \.success
+        case .warning: \.warning
+        case .error: \.destructive
         }
     }
 }

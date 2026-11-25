@@ -23,12 +23,12 @@ public struct MoonFlowLayout: Layout {
 #Preview {
     MoonFlowLayout {
         ForEach(["Hạng B", "600 câu", "Điểm liệt", "Biển báo", "Sa hình", "Kỹ thuật lái xe"], id: \.self) { title in
-            MoonText(LocalizedStringKey(title), style: \.labelLarge)
+            MoonText(LocalizedStringKey(title), style: .subheadline)
                 .padding(.horizontal, MoonSpacing.standard.small)
                 .padding(.vertical, MoonSpacing.standard.extraSmall)
-                .moonBackground(\.surfaceContainer)
+                .moonBackground(\.secondaryGroupedBackground)
         }
     }
     .padding(MoonSpacing.standard.medium)
-    .moonBackground(\.surface)
+    .moonBackground(\.groupedBackground)
 }

@@ -13,7 +13,7 @@ struct GallerySection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spacing.small) {
-            MoonText(verbatim: title, style: \.titleSmall, color: \.primary)
+            MoonText(verbatim: title, style: .subheadline, color: \.tint)
             content
         }
     }

@@ -1,41 +1,41 @@
 import SwiftUI
 
 public struct MoonText: View {
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     private let text: Text
-    private let style: KeyPath<MoonTypography, MoonTextStyle>
-    private let color: KeyPath<MoonColorScheme, Color>
+    private let style: MoonTextStyle
+    private let weight: Font.Weight?
+    private let color: KeyPath<MoonColors, Color>
 
     public init(
         _ key: LocalizedStringKey,
-        style: KeyPath<MoonTypography, MoonTextStyle> = \.bodyLarge,
-        color: KeyPath<MoonColorScheme, Color> = \.onSurface
+        style: MoonTextStyle = .body,
+        weight: Font.Weight? = nil,
+        color: KeyPath<MoonColors, Color> = \.label
     ) {
-        self.init(text: Text(key), style: style, color: color)
+        self.init(text: Text(key), style: style, weight: weight, color: color)
     }
 
     public init(
         verbatim content: String,
-        style: KeyPath<MoonTypography, MoonTextStyle> = \.bodyLarge,
-        color: KeyPath<MoonColorScheme, Color> = \.onSurface
+        style: MoonTextStyle = .body,
+        weight: Font.Weight? = nil,
+        color: KeyPath<MoonColors, Color> = \.label
     ) {
-        self.init(text: Text(verbatim: content), style: style, color: color)
+        self.init(text: Text(verbatim: content), style: style, weight: weight, color: color)
     }
 
-    private init(
-        text: Text,
-        style: KeyPath<MoonTypography, MoonTextStyle>,
-        color: KeyPath<MoonColorScheme, Color>
-    ) {
+    private init(text: Text, style: MoonTextStyle, weight: Font.Weight?, color: KeyPath<MoonColors, Color>) {
         self.text = text
         self.style = style
+        self.weight = weight
         self.color = color
     }
 
     public var body: some View {
         text
-            .moonTextStyle(style)
-            .foregroundColor(colors[keyPath: color])
+            .moonTextStyle(style, weight: weight)
+            .foregroundStyle(colors[keyPath: color])
     }
 }
 
@@ -43,17 +43,15 @@ public struct MoonText: View {
     VStack(spacing: 0) {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             VStack(alignment: .leading, spacing: 8) {
-                MoonText("Display Small", style: \.displaySmall)
-                MoonText("Headline Medium", style: \.headlineMedium)
-                MoonText("Title Large", style: \.titleLarge)
-                MoonText("Title Medium", style: \.titleMedium, color: \.primary)
-                MoonText("Body Large", style: \.bodyLarge)
-                MoonText("Body Medium", style: \.bodyMedium, color: \.onSurfaceVariant)
-                MoonText("Label Small", style: \.labelSmall, color: \.tertiary)
+                ForEach(MoonTextStyle.allCases, id: \.self) { style in
+                    MoonText(verbatim: "\(style)", style: style)
+                }
+                MoonText("Secondary label", color: \.secondaryLabel)
+                MoonText("Tint", weight: .semibold, color: \.tint)
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

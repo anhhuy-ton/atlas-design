@@ -19,7 +19,7 @@ struct GalleryScreen<Content: View>: View {
             .padding(theme.spacing.medium)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .moonBackground(\.surface)
+        .moonBackground(\.groupedBackground)
         .navigationTitle(component.title)
         .navigationBarTitleDisplayMode(.inline)
     }

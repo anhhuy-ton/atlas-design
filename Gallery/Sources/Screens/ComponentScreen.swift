@@ -5,12 +5,20 @@ struct ComponentScreen: View {
 
     var body: some View {
         switch component {
+        case .tokens: TokensGallery()
+        case .nativeControls: NativeControlsGallery()
         case .text: TextGallery()
         case .icon: IconGallery()
+        case .iconTile: IconTileGallery()
         case .button: ButtonGallery()
         case .textField: TextFieldGallery()
         case .card: CardGallery()
-        case .spinner: SpinnerGallery()
+        case .listRow: ListRowGallery()
+        case .avatar: AvatarGallery()
+        case .chip: ChipGallery()
+        case .badge: BadgeGallery()
+        case .banner: BannerGallery()
+        case .placeholder: PlaceholderGallery()
         case .emptyState: EmptyStateGallery()
         case .toast: ToastGallery()
         case .dialog: DialogGallery()

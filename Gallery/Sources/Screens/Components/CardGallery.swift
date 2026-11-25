@@ -10,17 +10,20 @@ struct CardGallery: View {
                 GallerySection("\(variant)".capitalized) {
                     MoonCard(variant: variant) {
                         VStack(alignment: .leading, spacing: theme.spacing.extraSmall) {
-                            MoonText("Card title", style: \.titleMedium)
-                            MoonText("Supporting text that explains the card content.", style: \.bodyMedium, color: \.onSurfaceVariant)
+                            MoonText("Weekly summary", style: .headline)
+                            MoonText("12 tasks done, 3 due tomorrow.", style: .subheadline, color: \.secondaryLabel)
                         }
                     }
                 }
             }
             GallerySection("Pressable") {
                 Button {} label: {
-                    MoonCard(variant: .outlined) {
-                        MoonText("Press and hold", style: \.titleMedium)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                    MoonCard(variant: .tinted) {
+                        HStack {
+                            MoonText("Press and hold", style: .headline)
+                            Spacer()
+                            MoonIcon(systemName: "chevron.right", textStyle: .footnote, color: \.tertiaryLabel)
+                        }
                     }
                 }
                 .buttonStyle(.moonPressable)

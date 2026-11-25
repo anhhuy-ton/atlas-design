@@ -6,8 +6,8 @@ public struct MoonToast: Identifiable {
     public let id = UUID()
     let title: LocalizedStringResource
     let message: LocalizedStringResource?
-    let systemImage: String?
     let variant: MoonToastVariant
+    let systemImage: String?
     let action: MoonButtonAction?
     let duration: Duration
 
@@ -21,8 +21,8 @@ public struct MoonToast: Identifiable {
     ) {
         self.title = title
         self.message = message
-        self.systemImage = systemImage
         self.variant = variant
+        self.systemImage = systemImage ?? variant.defaultSystemImage
         self.action = action
         self.duration = duration
     }

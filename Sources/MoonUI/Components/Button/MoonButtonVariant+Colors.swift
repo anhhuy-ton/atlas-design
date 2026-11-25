@@ -1,36 +1,27 @@
 import SwiftUI
 
 extension MoonButtonVariant {
-    func containerColor(in colors: MoonColorScheme) -> Color {
+    func containerColor(in colors: MoonColors, role: ButtonRole?, isEnabled: Bool) -> Color {
         switch self {
-        case .filled: colors.primary
-        case .tonal: colors.secondaryContainer
-        case .outlined: colors.surface
-        case .elevated: colors.surfaceContainerLow
-        case .text: .clear
+        case .prominent: isEnabled ? accentColor(in: colors, role: role) : colors.quaternaryFill
+        case .bordered: isEnabled ? accentFill(in: colors, role: role) : colors.quaternaryFill
+        case .plain: .clear
         }
     }
 
-    func contentColor(in colors: MoonColorScheme) -> Color {
+    func contentColor(in colors: MoonColors, role: ButtonRole?, isEnabled: Bool) -> Color {
+        guard isEnabled else { return colors.tertiaryLabel }
         switch self {
-        case .filled: colors.onPrimary
-        case .tonal: colors.onSecondaryContainer
-        case .outlined, .text, .elevated: colors.onSurface
+        case .prominent: return role == .destructive ? colors.onStatus : colors.onTint
+        case .bordered, .plain: return accentColor(in: colors, role: role)
         }
     }
 
-    func borderColor(in colors: MoonColorScheme) -> Color {
-        switch self {
-        case .outlined: colors.outlineVariant
-        case .filled, .tonal, .text, .elevated: .clear
-        }
+    private func accentColor(in colors: MoonColors, role: ButtonRole?) -> Color {
+        role == .destructive ? colors.destructive : colors.tint
     }
 
-    var elevation: KeyPath<MoonElevation, MoonShadow> {
-        switch self {
-        case .filled, .tonal, .outlined: \.level1
-        case .elevated: \.level2
-        case .text: \.level0
-        }
+    private func accentFill(in colors: MoonColors, role: ButtonRole?) -> Color {
+        role == .destructive ? colors.destructiveFill : colors.tintFill
     }
 }

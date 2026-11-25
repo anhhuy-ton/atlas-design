@@ -63,16 +63,23 @@ Mandatory. Every file belongs to exactly one of these folders.
 ```
 Sources/MoonUI/
 ├── Foundation/
-│   ├── Tokens/          Color, Typography, Shape, Spacing, Elevation, State, Stroke (Material 3 names)
+│   ├── Tokens/          Color, Typography, Shape, Spacing, Elevation, Interaction, Stroke, Motion (Apple HIG names)
 │   └── Theme/           MoonTheme, theme EnvironmentKey, View+MoonTheme
 ├── Components/
-│   ├── Button/          MoonButton, MoonButtonStyle, MoonButtonVariant, MoonButtonSize, MoonButtonAction
+│   ├── Button/          MoonButton, MoonButtonStyle, MoonButtonVariant, MoonButtonAction
 │   ├── Text/
 │   ├── TextField/
 │   ├── Icon/
+│   ├── IconTile/        MoonIconTile, MoonIconTileColor
 │   ├── Card/
-│   ├── Spinner/
-│   ├── EmptyState/
+│   ├── ListRow/         MoonListRow, MoonListRowAccessory
+│   ├── Avatar/
+│   ├── Chip/
+│   ├── Badge/
+│   ├── Banner/
+│   ├── ProgressBar/
+│   ├── FlowLayout/
+│   ├── EmptyState/      built on ContentUnavailableView
 │   ├── Toast/           MoonToast data, view, modifier, View+MoonToast
 │   ├── Dialog/          MoonDialog data, view, modifier, View+MoonDialog
 │   └── BottomSheet/     autosizing sheet container, modifier, View+MoonBottomSheet
@@ -81,11 +88,12 @@ Sources/MoonUI/
 ├── Extensions/          TypeName+Feature.swift for Foundation/SwiftUI types
 └── Resources/           assets, declared in Package.swift resources
 Tests/MoonUITests/       mirrors Sources/MoonUI folder by folder
+Docs/                    intents.md (why), specs.md (visual and API spec)
 Gallery/                 iOS showcase app, depends on MoonUI as a local package
 ├── project.yml          XcodeGen spec; Gallery.xcodeproj is generated from it
 └── Sources/
     ├── App/             GalleryApp, GalleryRootView
-    ├── Navigation/      GalleryComponent, GalleryAppearance
+    ├── Navigation/      GalleryComponent, GalleryAppearance, GalleryTheme
     ├── Views/           GalleryScreen, GallerySection
     └── Screens/         ComponentListView, ComponentScreen, Components/<Name>Gallery
 ```
@@ -98,10 +106,19 @@ Gallery/                 iOS showcase app, depends on MoonUI as a local package
 
 ## Visual Style
 
-- Tokens use Material 3 names (`primary`, `surfaceContainerHigh`, `bodyLarge`, `level2`, ...).
-- Components look like shadcn/ui: 8pt rounded rectangles (`shapes.small`) for controls, 12pt (`shapes.medium`) for cards, neutral `outlineVariant` borders, soft shadows, label above inputs, 3pt focus ring (`stroke.ring` at `stateLayer.focusRing`), disabled controls at `stateLayer.disabled` opacity.
-- Variant names stay Material: button `filled, tonal, outlined, text, elevated`; card `elevated, filled, outlined`; text field `filled, outlined`.
-- Default control height is 44pt (Apple's minimum touch target); buttons also have `small` 36 and `large` 52.
+`Docs/specs.md` is the full spec and wins over current code; `Docs/intents.md` explains why. Code still on the old Material names is migrating to it in the 1.0 release.
+
+- Native iOS with a warm, friendly voice. Use system controls, colors, San Francisco, SF Symbols, navigation and sheets; draw a component only when iOS does not ship one. shadcn/ui is not a reference.
+- Tokens use Apple HIG names: colors `tint`, `onTint`, `tintFill`, `label`, `secondaryLabel`, `background`, `groupedBackground`, `secondaryGroupedBackground`, `fill`, `separator`, `success`, `warning`, `destructive`, `info`; text styles `largeTitle` … `caption2`. Never Material words (`on…`, `container`, `surface`, `variant`).
+- Neutral colors are system colors. Apps theme only `tint`, `onTint` and status colors. San Francisco only; display styles (`largeTitle`–`title3`) use the rounded design.
+- Scales use t-shirt sizes. Corners are continuous: `small` 6, `medium` 10 (buttons, fields, cards), `large` 14 (toasts), `extraLarge` 22 (dialogs, sheets), `full` capsule.
+- Depth comes from grouped backgrounds and materials. Elevation is only `none` or `floating` (toast, dialog).
+- Pressed state uses `interaction.pressedOpacity`; tappable cards and tiles also use `pressedScale`. Disabled uses `tertiaryLabel` and `quaternaryFill`, not opacity. Focused text fields get a `stroke.thick` tint border. No hover states.
+- Variants: button `prominent, bordered, plain` (destructive is a `ButtonRole`); card `grouped, tinted, material`; text field `filled, plain`.
+- Sizes come from SwiftUI `.controlSize`: `small` 34, `regular` 44, `large` 50. Every tap target is at least 44×44pt.
+- Inset grouped `List` with `MoonListRow` is the main content container; cards are for standalone summaries.
+- Wrap no native control (`Toggle`, `Picker`, `Slider`, `Stepper`, `DatePicker`, `ProgressView`); `.moonTheme` applies the tint to them.
+- Motion: `press`, `standard`, `playful`; all respect Reduce Motion. No haptics.
 
 ## Components
 

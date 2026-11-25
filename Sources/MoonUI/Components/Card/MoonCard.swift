@@ -2,28 +2,29 @@ import SwiftUI
 
 public struct MoonCard<Content: View>: View {
     @Environment(\.moonTheme) private var theme
-    @Environment(\.moonColorScheme) private var colors
+    @Environment(\.moonColors) private var colors
     private let variant: MoonCardVariant
     private let content: Content
 
-    public init(variant: MoonCardVariant = .elevated, @ViewBuilder content: () -> Content) {
+    public init(variant: MoonCardVariant = .grouped, @ViewBuilder content: () -> Content) {
         self.variant = variant
         self.content = content()
     }
 
     public var body: some View {
         content
-            .padding(theme.spacing.large)
+            .padding(theme.spacing.medium)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(background)
     }
 
+    @ViewBuilder
     private var background: some View {
-        let shape = RoundedRectangle(cornerRadius: theme.shapes.medium)
-        return shape
-            .fill(variant.containerColor(in: colors))
-            .overlay(shape.strokeBorder(variant.borderColor(in: colors), lineWidth: theme.stroke.thin))
-            .moonElevation(variant.elevation)
+        let shape = RoundedRectangle(cornerRadius: theme.shapes.medium, style: .continuous)
+        switch variant.background(in: colors) {
+        case .color(let color): shape.fill(color)
+        case .regularMaterial: shape.fill(.regularMaterial)
+        }
     }
 }
 
@@ -34,14 +35,14 @@ public struct MoonCard<Content: View>: View {
                 ForEach(MoonCardVariant.allCases, id: \.self) { variant in
                     MoonCard(variant: variant) {
                         VStack(alignment: .leading, spacing: 4) {
-                            MoonText(verbatim: "\(variant)".capitalized, style: \.titleMedium)
-                            MoonText("Supporting content for the card.", style: \.bodyMedium, color: \.onSurfaceVariant)
+                            MoonText(verbatim: "\(variant)".capitalized, style: .headline)
+                            MoonText("Supporting content for the card.", style: .subheadline, color: \.secondaryLabel)
                         }
                     }
                 }
             }
             .padding()
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

@@ -6,7 +6,7 @@ public extension EnvironmentValues {
         set { self[MoonThemeKey.self] = newValue }
     }
 
-    var moonColorScheme: MoonColorScheme {
-        moonTheme.colorScheme(for: colorScheme)
+    var moonColors: MoonColors {
+        moonTheme.colors(for: colorScheme)
     }
 }

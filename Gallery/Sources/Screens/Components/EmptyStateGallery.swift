@@ -10,14 +10,15 @@ struct EmptyStateGallery: View {
         GalleryScreen(.emptyState) {
             GallerySection("With message and action") {
                 if isRefreshing {
-                    MoonSpinner()
+                    ProgressView()
                         .frame(maxWidth: .infinity)
                 } else {
                     MoonEmptyState(
                         systemImage: "tray",
                         title: "No messages",
                         message: "New messages will appear here.",
-                        action: MoonButtonAction("Refresh", variant: .tonal) { refresh() }
+                        action: MoonButtonAction("Refresh") { refresh() },
+                        secondaryAction: MoonButtonAction("Notification settings") {}
                     )
                 }
             }
@@ -26,7 +27,7 @@ struct EmptyStateGallery: View {
             }
             GallerySection("Custom image") {
                 MoonEmptyState(title: "All caught up", message: "Nothing left to review.") {
-                    MoonIcon(systemName: "checkmark.seal.fill", size: .large, color: \.primary)
+                    MoonIcon(systemName: "checkmark.seal.fill", scale: .large, textStyle: .title1, color: \.tint)
                 }
             }
         }

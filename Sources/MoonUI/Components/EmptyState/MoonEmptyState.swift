@@ -6,35 +6,40 @@ public struct MoonEmptyState<Media: View>: View {
     private let title: LocalizedStringKey
     private let message: LocalizedStringKey?
     private let action: MoonButtonAction?
+    private let secondaryAction: MoonButtonAction?
 
     public init(
         title: LocalizedStringKey,
         message: LocalizedStringKey? = nil,
         action: MoonButtonAction? = nil,
+        secondaryAction: MoonButtonAction? = nil,
         @ViewBuilder image: () -> Media
     ) {
         self.media = image()
         self.title = title
         self.message = message
         self.action = action
+        self.secondaryAction = secondaryAction
     }
 
     public var body: some View {
-        VStack(spacing: theme.spacing.medium) {
-            media
-            VStack(spacing: theme.spacing.small) {
-                MoonText(title, style: \.titleMedium)
-                if let message {
-                    MoonText(message, style: \.bodyMedium, color: \.onSurfaceVariant)
-                }
+        ContentUnavailableView {
+            VStack(spacing: theme.spacing.medium) {
+                media
+                MoonText(title, style: .title2)
             }
-            .multilineTextAlignment(.center)
+        } description: {
+            if let message {
+                MoonText(message, color: \.secondaryLabel)
+            }
+        } actions: {
             if let action {
-                MoonButton(action, size: .small)
+                MoonButton(action.title, variant: .prominent, role: action.role, action: action.handler)
+            }
+            if let secondaryAction {
+                MoonButton(secondaryAction.title, variant: .plain, role: secondaryAction.role, action: secondaryAction.handler)
             }
         }
-        .padding(theme.spacing.large)
-        .frame(maxWidth: .infinity)
     }
 }
 
@@ -46,14 +51,12 @@ public struct MoonEmptyState<Media: View>: View {
                     systemImage: "tray",
                     title: "No messages",
                     message: "New messages will appear here.",
-                    action: MoonButtonAction("Refresh", variant: .outlined) {}
+                    action: MoonButtonAction("Refresh") {},
+                    secondaryAction: MoonButtonAction("Settings") {}
                 )
                 MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
-                MoonEmptyState(title: "All caught up", message: "Nothing left to review.") {
-                    MoonIcon(systemName: "checkmark.seal.fill", size: .large, color: \.primary)
-                }
             }
-            .moonBackground(\.surface)
+            .moonBackground(\.groupedBackground)
             .environment(\.colorScheme, appearance)
         }
     }

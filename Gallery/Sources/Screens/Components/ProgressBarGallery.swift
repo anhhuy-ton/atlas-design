@@ -11,7 +11,7 @@ struct ProgressBarGallery: View {
                 Stepper("Value \(value)", value: $value, in: 0...180, step: 30)
             }
             GallerySection("Pass mark") {
-                MoonProgressBar(value: 25, total: 30, passMark: 27, tint: \.error)
+                MoonProgressBar(value: 25, total: 30, passMark: 27, tint: \.destructive)
             }
             GallerySection("Empty") {
                 MoonProgressBar(value: 0, total: 0)
