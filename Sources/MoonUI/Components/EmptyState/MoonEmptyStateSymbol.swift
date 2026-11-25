@@ -13,7 +13,7 @@ public struct MoonEmptyStateSymbol: View {
     }
 
     public var body: some View {
-        MoonIcon(systemName: systemName, size: .large, color: \.label)
+        MoonIcon(systemName: systemName, scale: .large, textStyle: .title1, color: \.label)
             .frame(width: size, height: size)
             .background(
                 RoundedRectangle(cornerRadius: theme.shapes.small)

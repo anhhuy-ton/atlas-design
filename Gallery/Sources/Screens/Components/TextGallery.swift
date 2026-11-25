@@ -2,36 +2,30 @@ import MoonUI
 import SwiftUI
 
 struct TextGallery: View {
-    private static let roles: [(name: String, style: MoonTextStyle)] = [
-        ("displayLarge", .largeTitle),
-        ("displayMedium", .largeTitle),
-        ("displaySmall", .largeTitle),
-        ("headlineLarge", .title1),
-        ("headlineMedium", .title1),
-        ("headlineSmall", .title2),
-        ("titleLarge", .title2),
-        ("titleMedium", .headline),
-        ("titleSmall", .subheadline),
-        ("bodyLarge", .body),
-        ("bodyMedium", .subheadline),
-        ("bodySmall", .footnote),
-        ("labelLarge", .subheadline),
-        ("labelMedium", .caption1),
-        ("labelSmall", .caption2)
-    ]
-
     var body: some View {
         GalleryScreen(.text) {
             GallerySection("Type scale") {
-                ForEach(Self.roles, id: \.name) { role in
-                    MoonText(verbatim: role.name, style: role.style)
+                ForEach(MoonTextStyle.allCases, id: \.self) { style in
+                    MoonText(verbatim: "\(style)", style: style)
                 }
             }
-            GallerySection("Colors") {
-                MoonText("On surface")
-                MoonText("On surface variant", color: \.secondaryLabel)
-                MoonText("Primary", color: \.tint)
-                MoonText("Error", color: \.destructive)
+            GallerySection("Weights") {
+                MoonText("Body regular")
+                MoonText("Body semibold", weight: .semibold)
+                MoonText("Footnote medium", style: .footnote, weight: .medium)
+            }
+            GallerySection("Label colors") {
+                MoonText("Label")
+                MoonText("Secondary label", color: \.secondaryLabel)
+                MoonText("Tertiary label", color: \.tertiaryLabel)
+                MoonText("Quaternary label", color: \.quaternaryLabel)
+            }
+            GallerySection("Accent and status colors") {
+                MoonText("Tint", color: \.tint)
+                MoonText("Success", color: \.success)
+                MoonText("Warning", color: \.warning)
+                MoonText("Destructive", color: \.destructive)
+                MoonText("Info", color: \.info)
             }
         }
     }

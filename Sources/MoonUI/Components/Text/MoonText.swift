@@ -4,38 +4,38 @@ public struct MoonText: View {
     @Environment(\.moonColors) private var colors
     private let text: Text
     private let style: MoonTextStyle
+    private let weight: Font.Weight?
     private let color: KeyPath<MoonColors, Color>
 
     public init(
         _ key: LocalizedStringKey,
         style: MoonTextStyle = .body,
+        weight: Font.Weight? = nil,
         color: KeyPath<MoonColors, Color> = \.label
     ) {
-        self.init(text: Text(key), style: style, color: color)
+        self.init(text: Text(key), style: style, weight: weight, color: color)
     }
 
     public init(
         verbatim content: String,
         style: MoonTextStyle = .body,
+        weight: Font.Weight? = nil,
         color: KeyPath<MoonColors, Color> = \.label
     ) {
-        self.init(text: Text(verbatim: content), style: style, color: color)
+        self.init(text: Text(verbatim: content), style: style, weight: weight, color: color)
     }
 
-    private init(
-        text: Text,
-        style: MoonTextStyle,
-        color: KeyPath<MoonColors, Color>
-    ) {
+    private init(text: Text, style: MoonTextStyle, weight: Font.Weight?, color: KeyPath<MoonColors, Color>) {
         self.text = text
         self.style = style
+        self.weight = weight
         self.color = color
     }
 
     public var body: some View {
         text
-            .moonTextStyle(style)
-            .foregroundColor(colors[keyPath: color])
+            .moonTextStyle(style, weight: weight)
+            .foregroundStyle(colors[keyPath: color])
     }
 }
 
@@ -43,13 +43,11 @@ public struct MoonText: View {
     VStack(spacing: 0) {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             VStack(alignment: .leading, spacing: 8) {
-                MoonText("Display Small", style: .largeTitle)
-                MoonText("Headline Medium", style: .title1)
-                MoonText("Title Large", style: .title2)
-                MoonText("Title Medium", style: .headline, color: \.tint)
-                MoonText("Body Large", style: .body)
-                MoonText("Body Medium", style: .subheadline, color: \.secondaryLabel)
-                MoonText("Label Small", style: .caption2, color: \.warning)
+                ForEach(MoonTextStyle.allCases, id: \.self) { style in
+                    MoonText(verbatim: "\(style)", style: style)
+                }
+                MoonText("Secondary label", color: \.secondaryLabel)
+                MoonText("Tint", weight: .semibold, color: \.tint)
             }
             .padding()
             .frame(maxWidth: .infinity, alignment: .leading)

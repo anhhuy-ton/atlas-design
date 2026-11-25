@@ -11,7 +11,7 @@ struct MoonToastView: View {
     var body: some View {
         HStack(spacing: theme.spacing.small) {
             if let systemImage = toast.systemImage {
-                MoonIcon(systemName: systemImage, size: .small, color: nil)
+                MoonIcon(systemName: systemImage, color: nil)
             }
             VStack(alignment: .leading, spacing: theme.spacing.extraSmall) {
                 Text(verbatim: String(localized: toast.title))

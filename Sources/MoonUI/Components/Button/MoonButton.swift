@@ -72,7 +72,7 @@ public struct MoonButton: View {
             ProgressView()
                 .controlSize(.small)
         } else if let systemImage {
-            MoonIcon(systemName: systemImage, size: .small, color: nil, accessibilityLabel: accessibilityLabel)
+            MoonIcon(systemName: systemImage, color: nil, accessibilityLabel: accessibilityLabel)
         }
     }
 }
