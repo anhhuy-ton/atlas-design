@@ -5,6 +5,8 @@ struct ComponentScreen: View {
 
     var body: some View {
         switch component {
+        case .tokens: TokensGallery()
+        case .nativeControls: NativeControlsGallery()
         case .text: TextGallery()
         case .icon: IconGallery()
         case .iconTile: IconTileGallery()

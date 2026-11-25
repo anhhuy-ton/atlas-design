@@ -1,6 +1,8 @@
 import MoonUI
 
 enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
+    case tokens
+    case nativeControls
     case text
     case icon
     case iconTile
@@ -22,8 +24,18 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
 
     var id: Self { self }
 
+    static var foundations: [GalleryComponent] {
+        [.tokens, .nativeControls]
+    }
+
+    static var components: [GalleryComponent] {
+        allCases.filter { !foundations.contains($0) }
+    }
+
     var title: String {
         switch self {
+        case .tokens: "Tokens"
+        case .nativeControls: "Native Controls"
         case .text: "Text"
         case .icon: "Icon"
         case .iconTile: "Icon Tile"
@@ -47,6 +59,8 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
 
     var systemImage: String {
         switch self {
+        case .tokens: "swatchpalette.fill"
+        case .nativeControls: "switch.2"
         case .text: "textformat"
         case .icon: "star.fill"
         case .iconTile: "app.fill"
@@ -70,6 +84,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
 
     var tileColor: MoonIconTileColor {
         switch self {
+        case .tokens, .nativeControls: .gray
         case .text, .icon, .iconTile: .blue
         case .button, .textField, .card: .indigo
         case .listRow, .avatar, .chip: .teal

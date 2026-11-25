@@ -59,6 +59,8 @@ Apple semantic names. Neutrals map to UIKit dynamic system colors, so Dark Mode 
 | Status fills | `successFill`, `warningFill`, `destructiveFill`, `infoFill` | status color at the `tintFill` opacities |
 | Overlay | `scrim` | black at 40% (light) / 60% (dark) |
 
+`colors.softFill(_:)` applies the same opacity as `tintFill` to any color; avatars use it for their initials background.
+
 Rules:
 
 - Tint marks what is interactive or selected. It is not decoration for headers or backgrounds; `tintFill` is the warm surface tint.
@@ -119,7 +121,7 @@ All corners use `RoundedRectangle(cornerRadius:style: .continuous)`.
 | `medium` | 10 | buttons, text fields, cards, banners |
 | `large` | 14 | toasts, large cards |
 | `extraLarge` | 22 | dialogs, bottom sheet corners |
-| `full` | capsule | chips, count badges, progress bars, small buttons |
+| `full` | capsule | chips, count badges, progress bars, small buttons. Not a CGFloat: components draw `Capsule()` |
 
 ## Elevation
 
@@ -159,6 +161,7 @@ Floating surfaces use `.regularMaterial` (toast) or `secondaryGroupedBackground`
 | `press` | easeOut 0.12s | press feedback |
 | `standard` | spring 0.35s, bounce 0 | state changes, layout changes |
 | `playful` | spring 0.45s, bounce 0.2 | toasts, chips and badges appearing |
+| `pulse` | easeInOut 1s, repeating | `.moonPlaceholder` loading pulse; skipped with Reduce Motion |
 
 - Every token is read through `motion.animation(_:reduceMotion:)`. With Reduce Motion on, `press` returns `nil`, and `standard` and `playful` return a 0.2s easeInOut used only for opacity, never for movement or scale.
 - Navigation, sheets and alerts use system transitions only.
@@ -205,7 +208,7 @@ Inset grouped lists are the main way to group content. Screens use native `List`
 - Leading: optional `MoonIconTile` or `MoonAvatar`.
 - Text: `title` (`body`, `label`), optional `subtitle` (`subheadline`, `secondaryLabel`).
 - Trailing `MoonListRowAccessory`: `none`, `disclosure`, `value(LocalizedStringResource)`, `toggle(Binding<Bool>)`, `badge(Int)`, `checkmark(isSelected: Bool)`.
-- Tap action through `MoonButtonAction`; rows with `disclosure` usually live inside a `NavigationLink`, driven by the coordinator.
+- Tap action is an optional `action` closure (a row has no title or variant of its own, so `MoonButtonAction` does not fit); rows with `disclosure` usually live inside a `NavigationLink`, driven by the coordinator.
 - Single and multiple selection use `checkmark` rows. MoonUI has no checkbox or radio button.
 
 **MoonCard** — change. For standalone summaries outside lists, never as a list replacement.
