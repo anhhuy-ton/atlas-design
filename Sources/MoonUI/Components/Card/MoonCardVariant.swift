@@ -1,5 +1,5 @@
 public enum MoonCardVariant: Sendable, CaseIterable {
-    case elevated
-    case filled
-    case outlined
+    case grouped
+    case tinted
+    case material
 }
