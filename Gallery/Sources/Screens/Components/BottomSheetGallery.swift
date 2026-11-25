@@ -14,9 +14,9 @@ struct BottomSheetGallery: View {
         GalleryScreen(.bottomSheet) {
             GallerySection("Height follows content") {
                 VStack(alignment: .leading, spacing: theme.spacing.small) {
-                    MoonButton("Short sheet", variant: .outlined) { isShortSheetPresented = true }
-                    MoonButton("Long scrolling sheet", variant: .outlined) { isLongSheetPresented = true }
-                    MoonButton("Sheet with text field", variant: .outlined) { isFormSheetPresented = true }
+                    MoonButton("Short sheet", variant: .bordered) { isShortSheetPresented = true }
+                    MoonButton("Long scrolling sheet", variant: .bordered) { isLongSheetPresented = true }
+                    MoonButton("Sheet with text field", variant: .bordered) { isFormSheetPresented = true }
                 }
             }
         }

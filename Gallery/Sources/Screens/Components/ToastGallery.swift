@@ -10,27 +10,27 @@ struct ToastGallery: View {
         GalleryScreen(.toast) {
             GallerySection("Standard") {
                 VStack(alignment: .leading, spacing: theme.spacing.small) {
-                    MoonButton("Title only", variant: .outlined) {
+                    MoonButton("Title only", variant: .bordered) {
                         toast = MoonToast("Changes saved")
                     }
-                    MoonButton("With message", variant: .outlined) {
+                    MoonButton("With message", variant: .bordered) {
                         toast = MoonToast(
                             "Event created",
                             message: "Sunday, December 3 at 9:00 AM",
                             systemImage: "calendar"
                         )
                     }
-                    MoonButton("With action", variant: .outlined) {
+                    MoonButton("With action", variant: .bordered) {
                         toast = MoonToast(
                             "Message archived",
                             systemImage: "archivebox",
-                            action: MoonButtonAction("Undo", variant: .outlined) { undoCount += 1 }
+                            action: MoonButtonAction("Undo", variant: .bordered) { undoCount += 1 }
                         )
                     }
                 }
             }
             GallerySection("Error") {
-                MoonButton("Show error", variant: .outlined) {
+                MoonButton("Show error", variant: .bordered) {
                     toast = MoonToast(
                         "Upload failed",
                         message: "Check your connection and try again.",

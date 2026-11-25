@@ -76,7 +76,7 @@ struct MoonDialogView: View {
     }
 
     private func button(for action: MoonButtonAction) -> some View {
-        MoonButton(action.title, variant: action.variant) {
+        MoonButton(action.title, variant: action.variant, role: action.role) {
             close(then: action.handler)
         }
     }
@@ -110,7 +110,7 @@ struct MoonDialogView: View {
             "Delete project?",
             message: "This permanently deletes the project and its files.",
             primaryAction: MoonButtonAction("Delete") {},
-            secondaryAction: MoonButtonAction("Cancel", variant: .outlined) {}
+            secondaryAction: MoonButtonAction("Cancel", variant: .bordered) {}
         ),
         onDismiss: {}
     )

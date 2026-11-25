@@ -36,6 +36,7 @@ public struct MoonColors: Sendable, Equatable {
     public let warning: Color
     public let destructive: Color
     public let info: Color
+    public let onStatus = Color.white
 
     public let successFill: Color
     public let warningFill: Color

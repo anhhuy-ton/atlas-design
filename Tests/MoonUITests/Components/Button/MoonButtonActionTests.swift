@@ -3,10 +3,17 @@ import Testing
 
 @MainActor
 struct MoonButtonActionTests {
-    @Test func defaultsToFilledVariant() {
+    @Test func defaultsToProminentWithoutRole() {
         let action = MoonButtonAction("Retry") {}
 
-        #expect(action.variant == .filled)
+        #expect(action.variant == .prominent)
+        #expect(action.role == nil)
+    }
+
+    @Test func keepsDestructiveRole() {
+        let action = MoonButtonAction("Delete", role: .destructive) {}
+
+        #expect(action.role == .destructive)
     }
 
     @Test func handlerRunsWhenInvoked() {

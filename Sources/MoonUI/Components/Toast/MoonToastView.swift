@@ -24,7 +24,8 @@ struct MoonToastView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if let action = toast.action {
-                MoonButton(action.title, variant: action.variant, size: .small, action: onAction)
+                MoonButton(action.title, variant: action.variant, role: action.role, action: onAction)
+                    .controlSize(.small)
             }
         }
         .foregroundColor(toast.variant.contentColor(in: colors))

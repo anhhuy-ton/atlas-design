@@ -55,6 +55,7 @@ Apple semantic names. Neutrals map to UIKit dynamic system colors, so Dark Mode 
 | Fills | `fill`, `secondaryFill`, `tertiaryFill`, `quaternaryFill` | `systemFill` … |
 | Separators | `separator`, `opaqueSeparator` | `separator`, `opaqueSeparator` |
 | Status | `success`, `warning`, `destructive`, `info` | theme `MoonStatusColors`; defaults `systemGreen`, `systemOrange`, `systemRed`, `systemBlue` |
+| On status | `onStatus` | white, for content on solid status colors |
 | Status fills | `successFill`, `warningFill`, `destructiveFill`, `infoFill` | status color at the `tintFill` opacities |
 | Overlay | `scrim` | black at 40% (light) / 60% (dark) |
 
@@ -179,7 +180,7 @@ Status: **keep** (API stays, restyle), **change** (API changes), **new**, **remo
 - Variants (`MoonButtonVariant`): `prominent` (solid `tint`, `onTint` text), `bordered` (`tintFill`, `tint` text), `plain` (no background, `tint` text).
 - Destructive is a role, not a variant: `MoonButtonAction(role: .destructive)` swaps `tint` for `destructive` and `tintFill` for `destructiveFill`.
 - Sizes come from SwiftUI `.controlSize`: `small` 34pt (capsule), `regular` 44pt, `large` 50pt. `mini` maps to `small`; `extraLarge` maps to `large`. `MoonButtonSize` is removed.
-- Shape `medium` for regular and large. A button fills the width only when the caller applies `.frame(maxWidth: .infinity)`.
+- Shape `medium` for regular and large. A button fills the available width only with `isFullWidth: true` (also on `.moon(_:isFullWidth:)`).
 - Optional leading SF Symbol. Loading state shows a `ProgressView` in place of the icon and keeps the width.
 - `.buttonStyle(.moon(.bordered))` for raw `Button`s.
 

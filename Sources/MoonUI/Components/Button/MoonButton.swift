@@ -6,55 +6,74 @@ public struct MoonButton: View {
     private let systemImage: String?
     private let accessibilityLabel: LocalizedStringKey?
     private let variant: MoonButtonVariant
-    private let size: MoonButtonSize
+    private let role: ButtonRole?
+    private let isLoading: Bool
+    private let isFullWidth: Bool
     private let action: () -> Void
 
     public init(
         _ title: LocalizedStringKey,
         systemImage: String? = nil,
-        variant: MoonButtonVariant = .filled,
-        size: MoonButtonSize = .medium,
+        variant: MoonButtonVariant = .prominent,
+        role: ButtonRole? = nil,
+        isLoading: Bool = false,
+        isFullWidth: Bool = false,
         action: @escaping () -> Void
     ) {
         self.title = title
         self.systemImage = systemImage
         self.accessibilityLabel = nil
         self.variant = variant
-        self.size = size
+        self.role = role
+        self.isLoading = isLoading
+        self.isFullWidth = isFullWidth
         self.action = action
     }
 
     public init(
         systemImage: String,
         accessibilityLabel: LocalizedStringKey,
-        variant: MoonButtonVariant = .filled,
-        size: MoonButtonSize = .medium,
+        variant: MoonButtonVariant = .prominent,
+        role: ButtonRole? = nil,
+        isLoading: Bool = false,
         action: @escaping () -> Void
     ) {
         self.title = nil
         self.systemImage = systemImage
         self.accessibilityLabel = accessibilityLabel
         self.variant = variant
-        self.size = size
+        self.role = role
+        self.isLoading = isLoading
+        self.isFullWidth = false
         self.action = action
     }
 
-    public init(_ action: MoonButtonAction, size: MoonButtonSize = .medium) {
-        self.init(action.title, variant: action.variant, size: size, action: action.handler)
+    public init(_ action: MoonButtonAction, isLoading: Bool = false, isFullWidth: Bool = false) {
+        self.init(action.title, variant: action.variant, role: action.role, isLoading: isLoading, isFullWidth: isFullWidth, action: action.handler)
     }
 
     public var body: some View {
-        Button(action: action) {
+        Button(role: role, action: action) {
             HStack(spacing: theme.spacing.small) {
-                if let systemImage {
-                    MoonIcon(systemName: systemImage, size: .small, color: nil, accessibilityLabel: accessibilityLabel)
-                }
+                leading
                 if let title {
                     Text(title)
                 }
             }
         }
-        .buttonStyle(MoonButtonStyle(variant: variant, size: size, isIconOnly: title == nil))
+        .buttonStyle(MoonButtonStyle(variant: variant, isIconOnly: title == nil, isFullWidth: isFullWidth))
+        .allowsHitTesting(!isLoading)
+        .accessibilityValue(isLoading ? Text("Loading") : Text(verbatim: ""))
+    }
+
+    @ViewBuilder
+    private var leading: some View {
+        if isLoading {
+            ProgressView()
+                .controlSize(.small)
+        } else if let systemImage {
+            MoonIcon(systemName: systemImage, size: .small, color: nil, accessibilityLabel: accessibilityLabel)
+        }
     }
 }
 
@@ -63,16 +82,22 @@ public struct MoonButton: View {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(MoonButtonVariant.allCases, id: \.self) { variant in
-                    MoonButton(LocalizedStringKey("\(variant)".capitalized), variant: variant) {}
-                }
-                HStack {
-                    ForEach(MoonButtonSize.allCases, id: \.self) { size in
-                        MoonButton(LocalizedStringKey("\(size)".capitalized), variant: .outlined, size: size) {}
+                    HStack {
+                        MoonButton(LocalizedStringKey("\(variant)".capitalized), variant: variant) {}
+                        MoonButton("Delete", variant: variant, role: .destructive) {}
                     }
                 }
                 HStack {
+                    MoonButton("Small", variant: .bordered) {}
+                        .controlSize(.small)
+                    MoonButton("Regular", variant: .bordered) {}
+                    MoonButton("Large", variant: .bordered) {}
+                        .controlSize(.large)
+                }
+                HStack {
                     MoonButton("Add", systemImage: "plus") {}
-                    MoonButton(systemImage: "gearshape", accessibilityLabel: "Settings", variant: .outlined) {}
+                    MoonButton(systemImage: "gearshape", accessibilityLabel: "Settings", variant: .bordered) {}
+                    MoonButton("Saving", isLoading: true) {}
                     MoonButton("Disabled") {}
                         .disabled(true)
                 }

@@ -5,32 +5,38 @@ import Testing
 struct MoonButtonVariantColorsTests {
     private let colors = MoonTheme.standard.colors(for: .light)
 
-    @Test func filledUsesPrimaryRoles() {
-        #expect(MoonButtonVariant.filled.containerColor(in: colors) == colors.tint)
-        #expect(MoonButtonVariant.filled.contentColor(in: colors) == colors.onTint)
+    @Test func prominentFillsWithTint() {
+        #expect(MoonButtonVariant.prominent.containerColor(in: colors, role: nil, isEnabled: true) == colors.tint)
+        #expect(MoonButtonVariant.prominent.contentColor(in: colors, role: nil, isEnabled: true) == colors.onTint)
     }
 
-    @Test func tonalUsesSecondaryContainerRoles() {
-        #expect(MoonButtonVariant.tonal.containerColor(in: colors) == colors.tintFill)
-        #expect(MoonButtonVariant.tonal.contentColor(in: colors) == colors.tint)
+    @Test func borderedUsesTintFill() {
+        #expect(MoonButtonVariant.bordered.containerColor(in: colors, role: nil, isEnabled: true) == colors.tintFill)
+        #expect(MoonButtonVariant.bordered.contentColor(in: colors, role: nil, isEnabled: true) == colors.tint)
     }
 
-    @Test func outlinedIsNeutralWithOutlineVariantBorder() {
-        #expect(MoonButtonVariant.outlined.containerColor(in: colors) == colors.groupedBackground)
-        #expect(MoonButtonVariant.outlined.contentColor(in: colors) == colors.label)
-        #expect(MoonButtonVariant.outlined.borderColor(in: colors) == colors.separator)
+    @Test func plainHasNoBackground() {
+        #expect(MoonButtonVariant.plain.containerColor(in: colors, role: nil, isEnabled: true) == .clear)
+        #expect(MoonButtonVariant.plain.contentColor(in: colors, role: nil, isEnabled: true) == colors.tint)
     }
 
-    @Test func textIsGhost() {
-        #expect(MoonButtonVariant.text.containerColor(in: colors) == .clear)
-        #expect(MoonButtonVariant.text.borderColor(in: colors) == .clear)
-        #expect(MoonButtonVariant.text.contentColor(in: colors) == colors.label)
-        #expect(MoonButtonVariant.text.elevation == \MoonElevation.none)
+    @Test func destructiveRoleSwapsTintForDestructive() {
+        #expect(MoonButtonVariant.prominent.containerColor(in: colors, role: .destructive, isEnabled: true) == colors.destructive)
+        #expect(MoonButtonVariant.bordered.containerColor(in: colors, role: .destructive, isEnabled: true) == colors.destructiveFill)
+        #expect(MoonButtonVariant.plain.contentColor(in: colors, role: .destructive, isEnabled: true) == colors.destructive)
+        #expect(MoonButtonVariant.prominent.contentColor(in: colors, role: .destructive, isEnabled: true) == colors.onStatus)
     }
 
-    @Test func elevatedHasTheStrongestShadow() {
-        #expect(MoonButtonVariant.elevated.containerColor(in: colors) == colors.secondaryBackground)
-        #expect(MoonButtonVariant.elevated.elevation == \MoonElevation.none)
-        #expect(MoonButtonVariant.filled.elevation == \MoonElevation.none)
+    @Test func cancelRoleKeepsTint() {
+        #expect(MoonButtonVariant.prominent.containerColor(in: colors, role: .cancel, isEnabled: true) == colors.tint)
+    }
+
+    @Test func disabledUsesNeutralColors() {
+        for variant in MoonButtonVariant.allCases {
+            #expect(variant.contentColor(in: colors, role: nil, isEnabled: false) == colors.tertiaryLabel)
+        }
+        #expect(MoonButtonVariant.prominent.containerColor(in: colors, role: nil, isEnabled: false) == colors.quaternaryFill)
+        #expect(MoonButtonVariant.bordered.containerColor(in: colors, role: .destructive, isEnabled: false) == colors.quaternaryFill)
+        #expect(MoonButtonVariant.plain.containerColor(in: colors, role: nil, isEnabled: false) == .clear)
     }
 }

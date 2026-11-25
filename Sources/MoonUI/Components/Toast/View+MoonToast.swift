@@ -11,7 +11,7 @@ public extension View {
         ForEach(ColorScheme.allCases, id: \.self) { appearance in
             VStack(spacing: 12) {
                 MoonToastView(
-                    toast: MoonToast("Event created", message: "Sunday, December 3 at 9:00 AM", systemImage: "checkmark.circle", action: MoonButtonAction("Undo", variant: .outlined) {}),
+                    toast: MoonToast("Event created", message: "Sunday, December 3 at 9:00 AM", systemImage: "checkmark.circle", action: MoonButtonAction("Undo", variant: .bordered) {}),
                     onAction: {}
                 )
                 MoonToastView(toast: MoonToast("Upload failed", systemImage: "exclamationmark.triangle", variant: .error), onAction: {})

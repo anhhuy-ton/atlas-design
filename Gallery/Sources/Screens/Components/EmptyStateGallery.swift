@@ -17,7 +17,7 @@ struct EmptyStateGallery: View {
                         systemImage: "tray",
                         title: "No messages",
                         message: "New messages will appear here.",
-                        action: MoonButtonAction("Refresh", variant: .tonal) { refresh() }
+                        action: MoonButtonAction("Refresh", variant: .bordered) { refresh() }
                     )
                 }
             }

@@ -30,7 +30,8 @@ public struct MoonEmptyState<Media: View>: View {
             }
             .multilineTextAlignment(.center)
             if let action {
-                MoonButton(action, size: .small)
+                MoonButton(action)
+                    .controlSize(.small)
             }
         }
         .padding(theme.spacing.large)
@@ -46,7 +47,7 @@ public struct MoonEmptyState<Media: View>: View {
                     systemImage: "tray",
                     title: "No messages",
                     message: "New messages will appear here.",
-                    action: MoonButtonAction("Refresh", variant: .outlined) {}
+                    action: MoonButtonAction("Refresh", variant: .bordered) {}
                 )
                 MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
                 MoonEmptyState(title: "All caught up", message: "Nothing left to review.") {
