@@ -3,23 +3,23 @@
 import PackageDescription
 
 let package = Package(
-    name: "MoonUI",
+    name: "MoonStyle",
     platforms: [
         .iOS(.v17)
     ],
     products: [
         .library(
-            name: "MoonUI",
-            targets: ["MoonUI"]
+            name: "MoonStyle",
+            targets: ["MoonStyle"]
         ),
     ],
     targets: [
         .target(
-            name: "MoonUI"
+            name: "MoonStyle"
         ),
         .testTarget(
-            name: "MoonUITests",
-            dependencies: ["MoonUI"]
+            name: "MoonStyleTests",
+            dependencies: ["MoonStyle"]
         ),
     ],
     swiftLanguageModes: [.v6]

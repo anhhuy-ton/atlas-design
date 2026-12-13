@@ -1,8 +1,8 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct FlowLayoutGallery: View {
-    @Environment(\.moonTheme) private var theme
+    @Environment(\.msTheme) private var theme
     private let tags = ["Swift", "SwiftUI", "Combine", "Concurrency", "Layout", "Accessibility", "Dark Mode", "Dynamic Type"]
 
     var body: some View {
@@ -17,9 +17,9 @@ struct FlowLayoutGallery: View {
     }
 
     private func tagRow(spacing: CGFloat) -> some View {
-        MoonFlowLayout(spacing: spacing) {
+        MSFlowLayout(spacing: spacing) {
             ForEach(tags, id: \.self) { tag in
-                MoonBadge(LocalizedStringKey(tag), tone: .tint)
+                MSBadge(LocalizedStringKey(tag), tone: .tint)
             }
         }
     }

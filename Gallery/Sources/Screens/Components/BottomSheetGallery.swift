@@ -1,10 +1,10 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct BottomSheetGallery: View {
     private static let longListCount = 30
 
-    @Environment(\.moonTheme) private var theme
+    @Environment(\.msTheme) private var theme
     @State private var isShortSheetPresented = false
     @State private var isLongSheetPresented = false
     @State private var isFormSheetPresented = false
@@ -14,23 +14,23 @@ struct BottomSheetGallery: View {
         GalleryScreen(.bottomSheet) {
             GallerySection("Height follows content") {
                 VStack(alignment: .leading, spacing: theme.spacing.small) {
-                    MoonButton("Short sheet", variant: .bordered) { isShortSheetPresented = true }
-                    MoonButton("Long scrolling sheet", variant: .bordered) { isLongSheetPresented = true }
-                    MoonButton("Sheet with text field", variant: .bordered) { isFormSheetPresented = true }
+                    MSButton("Short sheet", variant: .bordered) { isShortSheetPresented = true }
+                    MSButton("Long scrolling sheet", variant: .bordered) { isLongSheetPresented = true }
+                    MSButton("Sheet with text field", variant: .bordered) { isFormSheetPresented = true }
                 }
             }
         }
-        .moonBottomSheet(isPresented: $isShortSheetPresented, title: "Share link", message: "Anyone with the link can view this project.") {
-            MoonButton("Copy link", systemImage: "link") { isShortSheetPresented = false }
+        .msBottomSheet(isPresented: $isShortSheetPresented, title: "Share link", message: "Anyone with the link can view this project.") {
+            MSButton("Copy link", systemImage: "link") { isShortSheetPresented = false }
         }
-        .moonBottomSheet(isPresented: $isLongSheetPresented, title: "Pick a member") {
+        .msBottomSheet(isPresented: $isLongSheetPresented, title: "Pick a member") {
             ForEach(1...Self.longListCount, id: \.self) { index in
-                MoonText(verbatim: "Member \(index)")
+                MSText(verbatim: "Member \(index)")
             }
         }
-        .moonBottomSheet(isPresented: $isFormSheetPresented, title: "Rename", message: "Choose a new display name.") {
-            MoonTextField("Name", text: $name, placeholder: "Jane Doe")
-            MoonButton("Save") { isFormSheetPresented = false }
+        .msBottomSheet(isPresented: $isFormSheetPresented, title: "Rename", message: "Choose a new display name.") {
+            MSTextField("Name", text: $name, placeholder: "Jane Doe")
+            MSButton("Save") { isFormSheetPresented = false }
         }
     }
 }

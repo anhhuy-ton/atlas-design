@@ -1,31 +1,31 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct TextGallery: View {
     var body: some View {
         GalleryScreen(.text) {
             GallerySection("Type scale") {
-                ForEach(MoonTextStyle.allCases, id: \.self) { style in
-                    MoonText(verbatim: "\(style)", style: style)
+                ForEach(MSTextStyle.allCases, id: \.self) { style in
+                    MSText(verbatim: "\(style)", style: style)
                 }
             }
             GallerySection("Weights") {
-                MoonText("Body regular")
-                MoonText("Body semibold", weight: .semibold)
-                MoonText("Footnote medium", style: .footnote, weight: .medium)
+                MSText("Body regular")
+                MSText("Body semibold", weight: .semibold)
+                MSText("Footnote medium", style: .footnote, weight: .medium)
             }
             GallerySection("Label colors") {
-                MoonText("Label")
-                MoonText("Secondary label", color: \.secondaryLabel)
-                MoonText("Tertiary label", color: \.tertiaryLabel)
-                MoonText("Quaternary label", color: \.quaternaryLabel)
+                MSText("Label")
+                MSText("Secondary label", color: \.secondaryLabel)
+                MSText("Tertiary label", color: \.tertiaryLabel)
+                MSText("Quaternary label", color: \.quaternaryLabel)
             }
             GallerySection("Accent and status colors") {
-                MoonText("Tint", color: \.tint)
-                MoonText("Success", color: \.success)
-                MoonText("Warning", color: \.warning)
-                MoonText("Destructive", color: \.destructive)
-                MoonText("Info", color: \.info)
+                MSText("Tint", color: \.tint)
+                MSText("Success", color: \.success)
+                MSText("Warning", color: \.warning)
+                MSText("Destructive", color: \.destructive)
+                MSText("Info", color: \.info)
             }
         }
     }

@@ -12,7 +12,7 @@ The maintainer and the AI coding agents building the maintainer's own iOS apps. 
 
 ## Product Purpose
 
-MoonUI is a SwiftUI design system shared across the maintainer's apps so they look and behave alike without copying code. Success: new screens are built only from MoonUI parts and tokens, an app rebrands by swapping its theme, the Gallery app shows every component and state, and agents add components that fit without corrections.
+MoonStyle is a SwiftUI design system shared across the maintainer's apps so they look and behave alike without copying code. Success: new screens are built only from MoonStyle parts and tokens, an app rebrands by swapping its theme, the Gallery app shows every component and state, and agents add components that fit without corrections.
 
 ## Positioning
 
@@ -32,7 +32,7 @@ Consumed through Swift Package Manager on semver Git tags. Components are verifi
 ## Product Principles
 
 - Native behavior first; iOS conventions win over custom styling.
-- Reusable needs go into MoonUI right away, kept generic.
+- Reusable needs go into MoonStyle right away, kept generic.
 - Theme swaps, not component edits, carry an app's identity.
 - Every component is visible in the Gallery in all its states.
 

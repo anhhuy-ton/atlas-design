@@ -1,4 +1,4 @@
-import MoonUI
+import MoonStyle
 
 enum GalleryTheme: String, CaseIterable, Identifiable {
     case standard
@@ -13,7 +13,7 @@ enum GalleryTheme: String, CaseIterable, Identifiable {
         }
     }
 
-    var theme: MoonTheme {
+    var theme: MSTheme {
         switch self {
         case .standard: .standard
         case .oceanDepths: .oceanDepths

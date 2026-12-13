@@ -1,4 +1,4 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct NativeControlsGallery: View {
@@ -28,9 +28,9 @@ struct NativeControlsGallery: View {
                 Stepper("Repeats \(count) times", value: $count, in: 1...10)
                 DatePicker("Due", selection: $date, displayedComponents: [.date, .hourAndMinute])
             } header: {
-                Text("Tinted by moonTheme")
+                Text("Tinted by msTheme")
             } footer: {
-                Text("MoonUI does not wrap these controls; the theme tint reaches them through the environment.")
+                Text("MoonStyle does not wrap these controls; the theme tint reaches them through the environment.")
             }
             Section("Progress") {
                 Slider(value: $volume)

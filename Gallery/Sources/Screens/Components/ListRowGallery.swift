@@ -1,4 +1,4 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct ListRowGallery: View {
@@ -11,10 +11,10 @@ struct ListRowGallery: View {
     var body: some View {
         List {
             Section("Accessories") {
-                MoonListRow("Wi-Fi", systemImage: "wifi", tileColor: .blue, accessory: .value("Home"))
-                MoonListRow("Airplane Mode", systemImage: "airplane", tileColor: .orange, accessory: .toggle($isAirplaneModeOn))
-                MoonListRow("Notifications", systemImage: "bell.badge.fill", tileColor: .red, accessory: .badge(3))
-                MoonListRow(
+                MSListRow("Wi-Fi", systemImage: "wifi", tileColor: .blue, accessory: .value("Home"))
+                MSListRow("Airplane Mode", systemImage: "airplane", tileColor: .orange, accessory: .toggle($isAirplaneModeOn))
+                MSListRow("Notifications", systemImage: "bell.badge.fill", tileColor: .red, accessory: .badge(3))
+                MSListRow(
                     "Privacy",
                     subtitle: "Location, camera and microphone",
                     systemImage: "hand.raised.fill",
@@ -25,15 +25,15 @@ struct ListRowGallery: View {
             }
             Section("Sort by") {
                 ForEach(Self.sortOptions.indices, id: \.self) { index in
-                    MoonListRow(Self.sortOptions[index], accessory: .checkmark(isSelected: sortIndex == index), action: { sortIndex = index })
+                    MSListRow(Self.sortOptions[index], accessory: .checkmark(isSelected: sortIndex == index), action: { sortIndex = index })
                 }
             }
             Section {
-                MoonListRow("Jane Appleseed", subtitle: "Owner") {
-                    MoonAvatar(name: "Jane Appleseed", color: .orange)
+                MSListRow("Jane Appleseed", subtitle: "Owner") {
+                    MSAvatar(name: "Jane Appleseed", color: .orange)
                 }
-                MoonListRow("Kim Lee", subtitle: "Can edit") {
-                    MoonAvatar(name: "Kim Lee", color: .teal)
+                MSListRow("Kim Lee", subtitle: "Can edit") {
+                    MSAvatar(name: "Kim Lee", color: .teal)
                 }
             } header: {
                 Text("People")

@@ -1,44 +1,44 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct DialogGallery: View {
-    @Environment(\.moonTheme) private var theme
-    @State private var dialog: MoonDialog?
+    @Environment(\.msTheme) private var theme
+    @State private var dialog: MSDialog?
     @State private var lastResult = "None"
 
     var body: some View {
         GalleryScreen(.dialog) {
             GallerySection("Last choice: \(lastResult)") {
                 VStack(alignment: .leading, spacing: theme.spacing.small) {
-                    MoonButton("Confirm dialog", variant: .bordered) {
-                        dialog = MoonDialog(
+                    MSButton("Confirm dialog", variant: .bordered) {
+                        dialog = MSDialog(
                             "Delete project?",
                             message: "This permanently deletes the project and all of its files.",
                             systemImage: "trash",
-                            primaryAction: MoonButtonAction("Delete", role: .destructive) { lastResult = "Delete" },
-                            secondaryAction: MoonButtonAction("Cancel", role: .cancel) { lastResult = "Cancel" }
+                            primaryAction: MSButtonAction("Delete", role: .destructive) { lastResult = "Delete" },
+                            secondaryAction: MSButtonAction("Cancel", role: .cancel) { lastResult = "Cancel" }
                         )
                     }
-                    MoonButton("Single action", variant: .bordered) {
-                        dialog = MoonDialog(
+                    MSButton("Single action", variant: .bordered) {
+                        dialog = MSDialog(
                             "Update installed",
                             message: "Restart the app to use the new version.",
                             systemImage: "arrow.down.circle",
-                            primaryAction: MoonButtonAction("Got it") { lastResult = "Got it" }
+                            primaryAction: MSButtonAction("Got it") { lastResult = "Got it" }
                         )
                     }
-                    MoonButton("Not dismissible", variant: .bordered) {
-                        dialog = MoonDialog(
+                    MSButton("Not dismissible", variant: .bordered) {
+                        dialog = MSDialog(
                             "Accept terms",
                             message: "Tapping outside does nothing; choose an option.",
-                            primaryAction: MoonButtonAction("Accept") { lastResult = "Accept" },
-                            secondaryAction: MoonButtonAction("Decline") { lastResult = "Decline" },
+                            primaryAction: MSButtonAction("Accept") { lastResult = "Accept" },
+                            secondaryAction: MSButtonAction("Decline") { lastResult = "Decline" },
                             isDismissible: false
                         )
                     }
                 }
             }
         }
-        .moonDialog($dialog)
+        .msDialog($dialog)
     }
 }
