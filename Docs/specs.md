@@ -236,6 +236,8 @@ Native only: `TabView`, `NavigationStack` with toolbar items and large titles on
 
 **MoonFlowLayout** — keep. Lays out chip groups.
 
+**MoonChoiceRow** — new (1.1). One option of a single-choice question: a key (`A`, `B`…) in a circle, the option text (`body`), and a trailing status symbol once revealed. States (`MoonChoiceState`): `idle` (`secondaryGroupedBackground`, hairline `separator`), `selected` (`tintFill`, `stroke.thick` `tint`), `correct` (`successFill`, `success`, `checkmark.circle.fill`), `incorrect` (`destructiveFill`, `destructive`, `xmark.circle.fill`), `dimmed` (text in `secondaryLabel`, no opacity). Shape `medium`, `MoonPressableButtonStyle`. The app passes the state's VoiceOver value (`stateLabel`); `selected` adds the selected trait.
+
 ### Feedback and status
 
 **MoonBadge** — new. Two forms: `count(Int)` (capsule, `caption1` semibold, min 20pt, `destructive` fill like iOS app badges; shows `99+` above 99) and `label(LocalizedStringResource, tone:)` (shape `small`, status fill with status text). Tones: `neutral`, `tint`, `success`, `warning`, `destructive`, `info`.
@@ -264,6 +266,10 @@ Native only: `TabView`, `NavigationStack` with toolbar items and large titles on
 **Loading placeholder** — new modifier `.moonPlaceholder(isActive:)`. Applies `.redacted(reason: .placeholder)` with a slow opacity pulse; static with Reduce Motion. Replaces a skeleton component.
 
 **MoonProgressBar** — keep. Capsule track in `quaternaryFill`, fill in `tint` (or a passed key path), 6pt tall, optional pass mark drawn with `stroke.thin` in `secondaryLabel`.
+
+**MoonProgressRing** — new (1.1). Circular counterpart of `MoonProgressBar`: `quaternaryFill` track, round-capped arc in `tint` (or a passed key path), optional centred content, square, line width scaled with `@ScaledMetric`. Animates with `motion.standard`.
+
+**MoonZoomableImage** — new (1.1). Fills its container; pinch 1×–5×, double-tap toggles 2.5×, drag pans only while zoomed so a presenter can still swipe to dismiss at 1×. Reports `isZoomed` through a binding; the app passes the label of the VoiceOver zoom action. Motion follows `motion.standard` and Reduce Motion.
 
 **MoonSpinner** — removed. Use `ProgressView()` with `.controlSize`.
 

@@ -13,6 +13,7 @@ struct ComponentScreen: View {
         case .button: ButtonGallery()
         case .textField: TextFieldGallery()
         case .card: CardGallery()
+        case .choiceRow: ChoiceRowGallery()
         case .listRow: ListRowGallery()
         case .avatar: AvatarGallery()
         case .chip: ChipGallery()
@@ -24,7 +25,9 @@ struct ComponentScreen: View {
         case .dialog: DialogGallery()
         case .bottomSheet: BottomSheetGallery()
         case .progressBar: ProgressBarGallery()
+        case .progressRing: ProgressRingGallery()
         case .flowLayout: FlowLayoutGallery()
+        case .zoomableImage: ZoomableImageGallery()
         }
     }
 }

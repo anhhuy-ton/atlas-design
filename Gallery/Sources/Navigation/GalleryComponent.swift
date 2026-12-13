@@ -9,6 +9,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
     case button
     case textField
     case card
+    case choiceRow
     case listRow
     case avatar
     case chip
@@ -20,7 +21,9 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
     case dialog
     case bottomSheet
     case progressBar
+    case progressRing
     case flowLayout
+    case zoomableImage
 
     var id: Self { self }
 
@@ -42,6 +45,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .button: "Button"
         case .textField: "Text Field"
         case .card: "Card"
+        case .choiceRow: "Choice Row"
         case .listRow: "List Row"
         case .avatar: "Avatar"
         case .chip: "Chip"
@@ -53,7 +57,9 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .dialog: "Dialog"
         case .bottomSheet: "Bottom Sheet"
         case .progressBar: "Progress Bar"
+        case .progressRing: "Progress Ring"
         case .flowLayout: "Flow Layout"
+        case .zoomableImage: "Zoomable Image"
         }
     }
 
@@ -67,6 +73,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .button: "hand.tap.fill"
         case .textField: "character.cursor.ibeam"
         case .card: "rectangle.fill"
+        case .choiceRow: "list.bullet.circle.fill"
         case .listRow: "list.bullet"
         case .avatar: "person.crop.circle.fill"
         case .chip: "capsule.fill"
@@ -78,7 +85,9 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .dialog: "exclamationmark.bubble.fill"
         case .bottomSheet: "rectangle.bottomhalf.inset.filled"
         case .progressBar: "chart.bar.fill"
+        case .progressRing: "circle.dashed.inset.filled"
         case .flowLayout: "square.grid.3x1.below.line.grid.1x2.fill"
+        case .zoomableImage: "plus.magnifyingglass"
         }
     }
 
@@ -86,11 +95,11 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .tokens, .nativeControls: .gray
         case .text, .icon, .iconTile: .blue
-        case .button, .textField, .card: .indigo
+        case .button, .textField, .card, .choiceRow: .indigo
         case .listRow, .avatar, .chip: .teal
         case .badge, .banner, .placeholder: .orange
         case .emptyState, .toast, .dialog: .pink
-        case .bottomSheet, .progressBar, .flowLayout: .purple
+        case .bottomSheet, .progressBar, .progressRing, .flowLayout, .zoomableImage: .purple
         }
     }
 }

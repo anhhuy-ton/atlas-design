@@ -77,7 +77,10 @@ Sources/MoonUI/
 │   ├── Chip/
 │   ├── Badge/
 │   ├── Banner/
+│   ├── ChoiceRow/       MoonChoiceRow, MoonChoiceState
 │   ├── ProgressBar/
+│   ├── ProgressRing/
+│   ├── ZoomableImage/
 │   ├── FlowLayout/
 │   ├── EmptyState/      built on ContentUnavailableView
 │   ├── Toast/           MoonToast data, view, modifier, View+MoonToast
