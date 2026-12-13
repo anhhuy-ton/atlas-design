@@ -1,4 +1,4 @@
-import MoonUI
+import MoonStyle
 
 enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
     case tokens
@@ -24,6 +24,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
     case progressRing
     case flowLayout
     case zoomableImage
+    case coordinator
 
     var id: Self { self }
 
@@ -60,6 +61,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .progressRing: "Progress Ring"
         case .flowLayout: "Flow Layout"
         case .zoomableImage: "Zoomable Image"
+        case .coordinator: "Coordinator"
         }
     }
 
@@ -88,10 +90,11 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .progressRing: "circle.dashed.inset.filled"
         case .flowLayout: "square.grid.3x1.below.line.grid.1x2.fill"
         case .zoomableImage: "plus.magnifyingglass"
+        case .coordinator: "arrow.triangle.branch"
         }
     }
 
-    var tileColor: MoonIconTileColor {
+    var tileColor: MSIconTileColor {
         switch self {
         case .tokens, .nativeControls: .gray
         case .text, .icon, .iconTile: .blue
@@ -100,6 +103,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         case .badge, .banner, .placeholder: .orange
         case .emptyState, .toast, .dialog: .pink
         case .bottomSheet, .progressBar, .progressRing, .flowLayout, .zoomableImage: .purple
+        case .coordinator: .green
         }
     }
 }

@@ -1,4 +1,4 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct ZoomableImageGallery: View {
@@ -7,7 +7,7 @@ struct ZoomableImageGallery: View {
     var body: some View {
         GalleryScreen(.zoomableImage) {
             GallerySection("Pinch, double-tap or pan") {
-                MoonZoomableImage(
+                MSZoomableImage(
                     image: Image(systemName: "car.side.fill"),
                     isZoomed: $isZoomed,
                     zoomActionLabel: Text(verbatim: "Toggle zoom")
@@ -15,8 +15,8 @@ struct ZoomableImageGallery: View {
                 .frame(height: 240)
                 .clipped()
                 Text(verbatim: isZoomed ? "Zoomed" : "Fit")
-                    .moonTextStyle(.footnote)
-                    .moonForeground(\.secondaryLabel)
+                    .msTextStyle(.footnote)
+                    .msForeground(\.secondaryLabel)
             }
         }
     }

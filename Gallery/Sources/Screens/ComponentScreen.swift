@@ -28,6 +28,7 @@ struct ComponentScreen: View {
         case .progressRing: ProgressRingGallery()
         case .flowLayout: FlowLayoutGallery()
         case .zoomableImage: ZoomableImageGallery()
+        case .coordinator: CoordinatorGallery()
         }
     }
 }

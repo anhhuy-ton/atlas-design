@@ -1,0 +1,57 @@
+import SwiftUI
+
+extension MSChoiceState {
+    func backgroundColor(in colors: MSColors) -> Color {
+        switch self {
+        case .idle, .dimmed: colors.secondaryGroupedBackground
+        case .selected: colors.tintFill
+        case .correct: colors.successFill
+        case .incorrect: colors.destructiveFill
+        }
+    }
+
+    func borderColor(in colors: MSColors) -> Color {
+        switch self {
+        case .idle, .dimmed: colors.separator
+        case .selected: colors.tint
+        case .correct: colors.success
+        case .incorrect: colors.destructive
+        }
+    }
+
+    func keyBackgroundColor(in colors: MSColors) -> Color {
+        switch self {
+        case .idle, .dimmed: colors.tertiaryFill
+        case .selected: colors.tint
+        case .correct: colors.success
+        case .incorrect: colors.destructive
+        }
+    }
+
+    func keyForegroundColor(in colors: MSColors) -> Color {
+        switch self {
+        case .idle, .dimmed: colors.secondaryLabel
+        case .selected: colors.onTint
+        case .correct, .incorrect: colors.onStatus
+        }
+    }
+
+    func textColor(in colors: MSColors) -> Color {
+        self == .dimmed ? colors.secondaryLabel : colors.label
+    }
+
+    var symbol: (name: String, color: KeyPath<MSColors, Color>)? {
+        switch self {
+        case .correct: ("checkmark.circle.fill", \.success)
+        case .incorrect: ("xmark.circle.fill", \.destructive)
+        case .idle, .selected, .dimmed: nil
+        }
+    }
+
+    var usesThickBorder: Bool {
+        switch self {
+        case .selected, .correct, .incorrect: true
+        case .idle, .dimmed: false
+        }
+    }
+}

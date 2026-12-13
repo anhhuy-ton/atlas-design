@@ -1,20 +1,20 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct PlaceholderGallery: View {
-    @Environment(\.moonTheme) private var theme
+    @Environment(\.msTheme) private var theme
     @State private var isLoading = true
 
     var body: some View {
         GalleryScreen(.placeholder) {
             GallerySection("Loading card") {
-                MoonCard {
+                MSCard {
                     VStack(alignment: .leading, spacing: theme.spacing.extraSmall) {
-                        MoonText("Weekly summary", style: .headline)
-                        MoonText("12 tasks done, 3 due tomorrow.", style: .subheadline, color: \.secondaryLabel)
+                        MSText("Weekly summary", style: .headline)
+                        MSText("12 tasks done, 3 due tomorrow.", style: .subheadline, color: \.secondaryLabel)
                     }
                 }
-                .moonPlaceholder(isActive: isLoading)
+                .msPlaceholder(isActive: isLoading)
             }
             GallerySection("Toggle") {
                 Toggle("Loading", isOn: $isLoading)

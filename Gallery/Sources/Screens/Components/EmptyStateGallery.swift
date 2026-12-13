@@ -1,4 +1,4 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct EmptyStateGallery: View {
@@ -13,21 +13,21 @@ struct EmptyStateGallery: View {
                     ProgressView()
                         .frame(maxWidth: .infinity)
                 } else {
-                    MoonEmptyState(
+                    MSEmptyState(
                         systemImage: "tray",
                         title: "No messages",
                         message: "New messages will appear here.",
-                        action: MoonButtonAction("Refresh") { refresh() },
-                        secondaryAction: MoonButtonAction("Notification settings") {}
+                        action: MSButtonAction("Refresh") { refresh() },
+                        secondaryAction: MSButtonAction("Notification settings") {}
                     )
                 }
             }
             GallerySection("Title only") {
-                MoonEmptyState(systemImage: "magnifyingglass", title: "No results")
+                MSEmptyState(systemImage: "magnifyingglass", title: "No results")
             }
             GallerySection("Custom image") {
-                MoonEmptyState(title: "All caught up", message: "Nothing left to review.") {
-                    MoonIcon(systemName: "checkmark.seal.fill", scale: .large, textStyle: .title1, color: \.tint)
+                MSEmptyState(title: "All caught up", message: "Nothing left to review.") {
+                    MSIcon(systemName: "checkmark.seal.fill", scale: .large, textStyle: .title1, color: \.tint)
                 }
             }
         }

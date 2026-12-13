@@ -1,8 +1,8 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct GalleryScreen<Content: View>: View {
-    @Environment(\.moonTheme) private var theme
+    @Environment(\.msTheme) private var theme
     private let component: GalleryComponent
     private let content: Content
 
@@ -19,7 +19,7 @@ struct GalleryScreen<Content: View>: View {
             .padding(theme.spacing.medium)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .moonBackground(\.groupedBackground)
+        .msBackground(\.groupedBackground)
         .navigationTitle(component.title)
         .navigationBarTitleDisplayMode(.inline)
     }

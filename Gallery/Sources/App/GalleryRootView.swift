@@ -1,4 +1,4 @@
-import MoonUI
+import MoonStyle
 import SwiftUI
 
 struct GalleryRootView: View {
@@ -12,7 +12,7 @@ struct GalleryRootView: View {
                     ComponentScreen(component: component)
                 }
         }
-        .moonTheme(theme.theme)
+        .msTheme(theme.theme)
         .preferredColorScheme(appearance.colorScheme)
     }
 }
