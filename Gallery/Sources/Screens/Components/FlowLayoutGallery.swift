@@ -1,8 +1,8 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct FlowLayoutGallery: View {
-    @Environment(\.msTheme) private var theme
+    @Environment(\.adTheme) private var theme
     private let tags = ["Swift", "SwiftUI", "Combine", "Concurrency", "Layout", "Accessibility", "Dark Mode", "Dynamic Type"]
 
     var body: some View {
@@ -17,9 +17,9 @@ struct FlowLayoutGallery: View {
     }
 
     private func tagRow(spacing: CGFloat) -> some View {
-        MSFlowLayout(spacing: spacing) {
+        ADFlowLayout(spacing: spacing) {
             ForEach(tags, id: \.self) { tag in
-                MSBadge(LocalizedStringKey(tag), tone: .tint)
+                ADBadge(LocalizedStringKey(tag), tone: .tint)
             }
         }
     }

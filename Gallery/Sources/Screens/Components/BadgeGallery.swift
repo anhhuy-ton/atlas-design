@@ -1,22 +1,22 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct BadgeGallery: View {
-    @Environment(\.msTheme) private var theme
+    @Environment(\.adTheme) private var theme
 
     var body: some View {
         GalleryScreen(.badge) {
             GallerySection("Count") {
                 HStack(spacing: theme.spacing.medium) {
-                    MSBadge(count: 1)
-                    MSBadge(count: 12)
-                    MSBadge(count: 120)
+                    ADBadge(count: 1)
+                    ADBadge(count: 12)
+                    ADBadge(count: 120)
                 }
             }
             GallerySection("Label tones") {
-                MSFlowLayout {
-                    ForEach(MSBadgeTone.allCases, id: \.self) { tone in
-                        MSBadge(LocalizedStringKey("\(tone)".capitalized), tone: tone)
+                ADFlowLayout {
+                    ForEach(ADBadgeTone.allCases, id: \.self) { tone in
+                        ADBadge(LocalizedStringKey("\(tone)".capitalized), tone: tone)
                     }
                 }
             }

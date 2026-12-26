@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct NativeControlsGallery: View {
@@ -28,9 +28,9 @@ struct NativeControlsGallery: View {
                 Stepper("Repeats \(count) times", value: $count, in: 1...10)
                 DatePicker("Due", selection: $date, displayedComponents: [.date, .hourAndMinute])
             } header: {
-                Text("Tinted by msTheme")
+                Text("Tinted by adTheme")
             } footer: {
-                Text("MoonStyle does not wrap these controls; the theme tint reaches them through the environment.")
+                Text("AtlasDesign does not wrap these controls; the theme tint reaches them through the environment.")
             }
             Section("Progress") {
                 Slider(value: $volume)

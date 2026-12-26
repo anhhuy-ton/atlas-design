@@ -1,8 +1,8 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct TokensGallery: View {
-    private static let colorRoles: [(name: String, color: KeyPath<MSColors, Color>)] = [
+    private static let colorRoles: [(name: String, color: KeyPath<ADColors, Color>)] = [
         ("tint", \.tint),
         ("tintFill", \.tintFill),
         ("label", \.label),
@@ -17,8 +17,8 @@ struct TokensGallery: View {
         ("info", \.info)
     ]
 
-    @Environment(\.msTheme) private var theme
-    @Environment(\.msColors) private var colors
+    @Environment(\.adTheme) private var theme
+    @Environment(\.adColors) private var colors
     @State private var isPlayfulShown = true
 
     var body: some View {
@@ -34,7 +34,7 @@ struct TokensGallery: View {
                                         .strokeBorder(colors.separator, lineWidth: theme.stroke.thin)
                                 )
                                 .frame(width: theme.spacing.extraLarge, height: theme.spacing.extraLarge)
-                            MSText(verbatim: role.name, style: .subheadline)
+                            ADText(verbatim: role.name, style: .subheadline)
                             Spacer()
                         }
                     }
@@ -50,7 +50,7 @@ struct TokensGallery: View {
                 }
             }
             GallerySection("Shapes") {
-                MSFlowLayout(spacing: theme.spacing.medium) {
+                ADFlowLayout(spacing: theme.spacing.medium) {
                     shapeTile("small", theme.shapes.small)
                     shapeTile("medium", theme.shapes.medium)
                     shapeTile("large", theme.shapes.large)
@@ -64,12 +64,12 @@ struct TokensGallery: View {
                 }
             }
             GallerySection("Motion") {
-                MSButton(isPlayfulShown ? "Hide" : "Show", variant: .bordered) {
+                ADButton(isPlayfulShown ? "Hide" : "Show", variant: .bordered) {
                     isPlayfulShown.toggle()
                 }
                 .controlSize(.small)
                 if isPlayfulShown {
-                    MSBadge("Playful spring", tone: .tint)
+                    ADBadge("Playful spring", tone: .tint)
                         .transition(.scale.combined(with: .opacity))
                 }
             }
@@ -82,7 +82,7 @@ struct TokensGallery: View {
             Rectangle()
                 .fill(colors.tint)
                 .frame(width: value, height: theme.spacing.medium)
-            MSText(verbatim: "\(name) · \(Int(value))", style: .footnote, color: \.secondaryLabel)
+            ADText(verbatim: "\(name) · \(Int(value))", style: .footnote, color: \.secondaryLabel)
         }
     }
 
@@ -91,17 +91,17 @@ struct TokensGallery: View {
             RoundedRectangle(cornerRadius: radius, style: .continuous)
                 .fill(colors.tintFill)
                 .frame(width: theme.spacing.extraLarge * 2, height: theme.spacing.extraLarge * 2)
-            MSText(verbatim: name, style: .caption1, color: \.secondaryLabel)
+            ADText(verbatim: name, style: .caption1, color: \.secondaryLabel)
         }
     }
 
-    private func elevationTile(_ name: String, _ level: KeyPath<MSElevation, MSShadow>) -> some View {
-        MSText(verbatim: name, style: .footnote)
+    private func elevationTile(_ name: String, _ level: KeyPath<ADElevation, ADShadow>) -> some View {
+        ADText(verbatim: name, style: .footnote)
             .frame(width: theme.spacing.extraLarge * 3, height: theme.spacing.extraLarge * 2)
             .background(
                 RoundedRectangle(cornerRadius: theme.shapes.large, style: .continuous)
                     .fill(colors.secondaryGroupedBackground)
-                    .msElevation(level)
+                    .adElevation(level)
             )
     }
 }

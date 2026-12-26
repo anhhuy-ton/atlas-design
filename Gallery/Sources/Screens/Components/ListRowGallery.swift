@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct ListRowGallery: View {
@@ -11,10 +11,10 @@ struct ListRowGallery: View {
     var body: some View {
         List {
             Section("Accessories") {
-                MSListRow("Wi-Fi", systemImage: "wifi", tileColor: .blue, accessory: .value("Home"))
-                MSListRow("Airplane Mode", systemImage: "airplane", tileColor: .orange, accessory: .toggle($isAirplaneModeOn))
-                MSListRow("Notifications", systemImage: "bell.badge.fill", tileColor: .red, accessory: .badge(3))
-                MSListRow(
+                ADListRow("Wi-Fi", systemImage: "wifi", tileColor: .blue, accessory: .value("Home"))
+                ADListRow("Airplane Mode", systemImage: "airplane", tileColor: .orange, accessory: .toggle($isAirplaneModeOn))
+                ADListRow("Notifications", systemImage: "bell.badge.fill", tileColor: .red, accessory: .badge(3))
+                ADListRow(
                     "Privacy",
                     subtitle: "Location, camera and microphone",
                     systemImage: "hand.raised.fill",
@@ -25,15 +25,15 @@ struct ListRowGallery: View {
             }
             Section("Sort by") {
                 ForEach(Self.sortOptions.indices, id: \.self) { index in
-                    MSListRow(Self.sortOptions[index], accessory: .checkmark(isSelected: sortIndex == index), action: { sortIndex = index })
+                    ADListRow(Self.sortOptions[index], accessory: .checkmark(isSelected: sortIndex == index), action: { sortIndex = index })
                 }
             }
             Section {
-                MSListRow("Jane Appleseed", subtitle: "Owner") {
-                    MSAvatar(name: "Jane Appleseed", color: .orange)
+                ADListRow("Jane Appleseed", subtitle: "Owner") {
+                    ADAvatar(name: "Jane Appleseed", color: .orange)
                 }
-                MSListRow("Kim Lee", subtitle: "Can edit") {
-                    MSAvatar(name: "Kim Lee", color: .teal)
+                ADListRow("Kim Lee", subtitle: "Can edit") {
+                    ADAvatar(name: "Kim Lee", color: .teal)
                 }
             } header: {
                 Text("People")

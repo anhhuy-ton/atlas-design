@@ -1,13 +1,13 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 @MainActor
-final class CoordinatorDemoCoordinator: MSCoordinator {
+final class CoordinatorDemoCoordinator: ADCoordinator {
     @Published var path: [CoordinatorDemoRoute] = []
-    @Published var presentation: MSPresentation<CoordinatorDemoRoute>?
+    @Published var presentation: ADPresentation<CoordinatorDemoRoute>?
     @Published private var onboarding: OnboardingDemoCoordinator?
     @Published private var finishedOnboardingCount = 0
-    private let children = MSChildCoordinators()
+    private let children = ADChildCoordinators()
     private let onClose: () -> Void
 
     init(onClose: @escaping () -> Void) {
@@ -31,7 +31,7 @@ final class CoordinatorDemoCoordinator: MSCoordinator {
             CoordinatorDemoSettings { [weak self] in self?.dismiss() }
         case .onboarding:
             if let onboarding {
-                MSCoordinatorView(onboarding)
+                ADCoordinatorView(onboarding)
             }
         }
     }

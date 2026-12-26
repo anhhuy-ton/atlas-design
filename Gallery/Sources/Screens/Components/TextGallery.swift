@@ -1,31 +1,31 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct TextGallery: View {
     var body: some View {
         GalleryScreen(.text) {
             GallerySection("Type scale") {
-                ForEach(MSTextStyle.allCases, id: \.self) { style in
-                    MSText(verbatim: "\(style)", style: style)
+                ForEach(ADTextStyle.allCases, id: \.self) { style in
+                    ADText(verbatim: "\(style)", style: style)
                 }
             }
             GallerySection("Weights") {
-                MSText("Body regular")
-                MSText("Body semibold", weight: .semibold)
-                MSText("Footnote medium", style: .footnote, weight: .medium)
+                ADText("Body regular")
+                ADText("Body semibold", weight: .semibold)
+                ADText("Footnote medium", style: .footnote, weight: .medium)
             }
             GallerySection("Label colors") {
-                MSText("Label")
-                MSText("Secondary label", color: \.secondaryLabel)
-                MSText("Tertiary label", color: \.tertiaryLabel)
-                MSText("Quaternary label", color: \.quaternaryLabel)
+                ADText("Label")
+                ADText("Secondary label", color: \.secondaryLabel)
+                ADText("Tertiary label", color: \.tertiaryLabel)
+                ADText("Quaternary label", color: \.quaternaryLabel)
             }
             GallerySection("Accent and status colors") {
-                MSText("Tint", color: \.tint)
-                MSText("Success", color: \.success)
-                MSText("Warning", color: \.warning)
-                MSText("Destructive", color: \.destructive)
-                MSText("Info", color: \.info)
+                ADText("Tint", color: \.tint)
+                ADText("Success", color: \.success)
+                ADText("Warning", color: \.warning)
+                ADText("Destructive", color: \.destructive)
+                ADText("Info", color: \.info)
             }
         }
     }

@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct ChoiceRowGallery: View {
@@ -12,7 +12,7 @@ struct ChoiceRowGallery: View {
         GalleryScreen(.choiceRow) {
             GallerySection("Interactive") {
                 ForEach(options.indices, id: \.self) { index in
-                    MSChoiceRow(key: key(for: index), text: options[index], state: state(for: index)) {
+                    ADChoiceRow(key: key(for: index), text: options[index], state: state(for: index)) {
                         guard !isRevealed else { return }
                         selected = index
                     }
@@ -20,8 +20,8 @@ struct ChoiceRowGallery: View {
                 Toggle("Reveal answer", isOn: $isRevealed)
             }
             GallerySection("States") {
-                ForEach(Array(MSChoiceState.allCases.enumerated()), id: \.offset) { index, state in
-                    MSChoiceRow(key: key(for: index), text: "\(state)".capitalized, state: state) {}
+                ForEach(Array(ADChoiceState.allCases.enumerated()), id: \.offset) { index, state in
+                    ADChoiceRow(key: key(for: index), text: "\(state)".capitalized, state: state) {}
                 }
             }
         }
@@ -31,7 +31,7 @@ struct ChoiceRowGallery: View {
         String(UnicodeScalar(UInt8(65 + index)))
     }
 
-    private func state(for index: Int) -> MSChoiceState {
+    private func state(for index: Int) -> ADChoiceState {
         guard isRevealed else { return selected == index ? .selected : .idle }
         if index == correctIndex { return .correct }
         return selected == index ? .incorrect : .dimmed

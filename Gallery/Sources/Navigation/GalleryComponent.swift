@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 
 enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
     case tokens
@@ -94,7 +94,7 @@ enum GalleryComponent: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    var tileColor: MSIconTileColor {
+    var tileColor: ADIconTileColor {
         switch self {
         case .tokens, .nativeControls: .gray
         case .text, .icon, .iconTile: .blue

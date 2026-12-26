@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct CoordinatorGallery: View {
@@ -7,8 +7,8 @@ struct CoordinatorGallery: View {
     var body: some View {
         GalleryScreen(.coordinator) {
             GallerySection("Demo flow") {
-                MSText("Push and pop screens, present a sheet, and start a child flow that finishes on its own.", style: .subheadline, color: \.secondaryLabel)
-                MSButton("Open demo flow", systemImage: "arrow.triangle.branch", variant: .bordered) {
+                ADText("Push and pop screens, present a sheet, and start a child flow that finishes on its own.", style: .subheadline, color: \.secondaryLabel)
+                ADButton("Open demo flow", systemImage: "arrow.triangle.branch", variant: .bordered) {
                     isFlowPresented = true
                 }
             }

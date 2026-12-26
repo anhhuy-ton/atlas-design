@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct ProgressRingGallery: View {
@@ -7,24 +7,24 @@ struct ProgressRingGallery: View {
     var body: some View {
         GalleryScreen(.progressRing) {
             GallerySection("With content") {
-                MSProgressRing(value: value, total: 30) {
+                ADProgressRing(value: value, total: 30) {
                     VStack(spacing: 0) {
                         Text(verbatim: "\(value)")
-                            .msTextStyle(.largeTitle)
+                            .adTextStyle(.largeTitle)
                             .monospacedDigit()
                         Text(verbatim: "/30")
-                            .msTextStyle(.subheadline)
-                            .msForeground(\.secondaryLabel)
+                            .adTextStyle(.subheadline)
+                            .adForeground(\.secondaryLabel)
                     }
                 }
                 .frame(height: 160)
                 Stepper("Value \(value)", value: $value, in: 0...30)
             }
             GallerySection("Status tints") {
-                HStack(spacing: MSSpacing.standard.large) {
-                    MSProgressRing(value: 28, total: 30, tint: \.success)
-                    MSProgressRing(value: 20, total: 30, tint: \.warning)
-                    MSProgressRing(value: 12, total: 30, tint: \.destructive)
+                HStack(spacing: ADSpacing.standard.large) {
+                    ADProgressRing(value: 28, total: 30, tint: \.success)
+                    ADProgressRing(value: 20, total: 30, tint: \.warning)
+                    ADProgressRing(value: 12, total: 30, tint: \.destructive)
                 }
                 .frame(height: 80)
             }

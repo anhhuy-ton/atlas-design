@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct CoordinatorDemoScreen: View {
@@ -13,17 +13,17 @@ struct CoordinatorDemoScreen: View {
     var body: some View {
         List {
             Section("Stack") {
-                MSListRow("Push screen \(depth + 1)", systemImage: "arrow.right", tileColor: .blue, accessory: .disclosure, action: onPush)
+                ADListRow("Push screen \(depth + 1)", systemImage: "arrow.right", tileColor: .blue, accessory: .disclosure, action: onPush)
                 if depth > 0 {
-                    MSListRow("Pop", systemImage: "arrow.left", tileColor: .indigo, action: onPop)
-                    MSListRow("Pop to root", systemImage: "arrow.uturn.left", tileColor: .indigo, action: onPopToRoot)
+                    ADListRow("Pop", systemImage: "arrow.left", tileColor: .indigo, action: onPop)
+                    ADListRow("Pop to root", systemImage: "arrow.uturn.left", tileColor: .indigo, action: onPopToRoot)
                 }
             }
             Section("Presentation") {
-                MSListRow("Present sheet", systemImage: "rectangle.bottomhalf.inset.filled", tileColor: .purple, action: onPresentSheet)
+                ADListRow("Present sheet", systemImage: "rectangle.bottomhalf.inset.filled", tileColor: .purple, action: onPresentSheet)
             }
             Section {
-                MSListRow("Start child flow", systemImage: "arrow.triangle.branch", tileColor: .teal, action: onStartChild)
+                ADListRow("Start child flow", systemImage: "arrow.triangle.branch", tileColor: .teal, action: onStartChild)
             } header: {
                 Text("Child coordinator")
             } footer: {

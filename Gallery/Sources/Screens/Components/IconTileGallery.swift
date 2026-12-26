@@ -1,13 +1,13 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct IconTileGallery: View {
     var body: some View {
         GalleryScreen(.iconTile) {
             GallerySection("Colors") {
-                MSFlowLayout {
-                    ForEach(MSIconTileColor.allCases, id: \.self) { color in
-                        MSIconTile(systemName: "star.fill", color: color)
+                ADFlowLayout {
+                    ForEach(ADIconTileColor.allCases, id: \.self) { color in
+                        ADIconTile(systemName: "star.fill", color: color)
                     }
                 }
             }

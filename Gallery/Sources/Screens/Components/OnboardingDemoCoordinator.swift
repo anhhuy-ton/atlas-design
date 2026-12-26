@@ -1,12 +1,12 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 @MainActor
-final class OnboardingDemoCoordinator: MSChildCoordinator {
+final class OnboardingDemoCoordinator: ADChildCoordinator {
     private static let stepCount = 3
 
     @Published var path: [Int] = []
-    @Published var presentation: MSPresentation<Int>?
+    @Published var presentation: ADPresentation<Int>?
     var onFinish: (() -> Void)?
 
     func rootView() -> some View {

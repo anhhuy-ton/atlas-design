@@ -1,8 +1,8 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct GalleryScreen<Content: View>: View {
-    @Environment(\.msTheme) private var theme
+    @Environment(\.adTheme) private var theme
     private let component: GalleryComponent
     private let content: Content
 
@@ -19,7 +19,7 @@ struct GalleryScreen<Content: View>: View {
             .padding(theme.spacing.medium)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .msBackground(\.groupedBackground)
+        .adBackground(\.groupedBackground)
         .navigationTitle(component.title)
         .navigationBarTitleDisplayMode(.inline)
     }

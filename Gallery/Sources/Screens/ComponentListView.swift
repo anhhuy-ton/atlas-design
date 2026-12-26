@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct ComponentListView: View {
@@ -15,7 +15,7 @@ struct ComponentListView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("MoonStyle")
+        .navigationTitle("AtlasDesign")
         .toolbar {
             Menu {
                 Picker("Theme", selection: $theme) {
@@ -37,7 +37,7 @@ struct ComponentListView: View {
     private func rows(for components: [GalleryComponent]) -> some View {
         ForEach(components) { component in
             NavigationLink(value: component) {
-                MSListRow(LocalizedStringKey(component.title), systemImage: component.systemImage, tileColor: component.tileColor)
+                ADListRow(LocalizedStringKey(component.title), systemImage: component.systemImage, tileColor: component.tileColor)
             }
         }
     }

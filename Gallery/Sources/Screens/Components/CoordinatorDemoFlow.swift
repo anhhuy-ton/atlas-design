@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct CoordinatorDemoFlow: View {
@@ -9,6 +9,6 @@ struct CoordinatorDemoFlow: View {
     }
 
     var body: some View {
-        MSCoordinatorView(coordinator)
+        ADCoordinatorView(coordinator)
     }
 }

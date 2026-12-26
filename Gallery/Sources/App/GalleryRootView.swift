@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct GalleryRootView: View {
@@ -12,7 +12,7 @@ struct GalleryRootView: View {
                     ComponentScreen(component: component)
                 }
         }
-        .msTheme(theme.theme)
+        .adTheme(theme.theme)
         .preferredColorScheme(appearance.colorScheme)
     }
 }

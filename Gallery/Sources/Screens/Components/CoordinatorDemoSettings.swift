@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct CoordinatorDemoSettings: View {
@@ -7,7 +7,7 @@ struct CoordinatorDemoSettings: View {
     var body: some View {
         NavigationStack {
             List {
-                MSListRow("Presented as", systemImage: "rectangle.bottomhalf.inset.filled", tileColor: .purple, accessory: .value("Sheet"))
+                ADListRow("Presented as", systemImage: "rectangle.bottomhalf.inset.filled", tileColor: .purple, accessory: .value("Sheet"))
             }
             .listStyle(.insetGrouped)
             .navigationTitle("Settings")

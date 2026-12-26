@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 
 enum GalleryTheme: String, CaseIterable, Identifiable {
     case standard
@@ -13,7 +13,7 @@ enum GalleryTheme: String, CaseIterable, Identifiable {
         }
     }
 
-    var theme: MSTheme {
+    var theme: ADTheme {
         switch self {
         case .standard: .standard
         case .oceanDepths: .oceanDepths

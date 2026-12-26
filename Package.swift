@@ -3,23 +3,23 @@
 import PackageDescription
 
 let package = Package(
-    name: "MoonStyle",
+    name: "AtlasDesign",
     platforms: [
         .iOS(.v17)
     ],
     products: [
         .library(
-            name: "MoonStyle",
-            targets: ["MoonStyle"]
+            name: "AtlasDesign",
+            targets: ["AtlasDesign"]
         ),
     ],
     targets: [
         .target(
-            name: "MoonStyle"
+            name: "AtlasDesign"
         ),
         .testTarget(
-            name: "MoonStyleTests",
-            dependencies: ["MoonStyle"]
+            name: "AtlasDesignTests",
+            dependencies: ["AtlasDesign"]
         ),
     ],
     swiftLanguageModes: [.v6]

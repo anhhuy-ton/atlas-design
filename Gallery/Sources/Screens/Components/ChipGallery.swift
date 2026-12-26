@@ -1,4 +1,4 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct ChipGallery: View {
@@ -16,18 +16,18 @@ struct ChipGallery: View {
     var body: some View {
         GalleryScreen(.chip) {
             GallerySection("Multiple selection · \(selected.count) selected") {
-                MSFlowLayout {
+                ADFlowLayout {
                     ForEach(Self.filters.indices, id: \.self) { index in
-                        MSChip(Self.filters[index].title, systemImage: Self.filters[index].systemImage, isSelected: selected.contains(index)) {
+                        ADChip(Self.filters[index].title, systemImage: Self.filters[index].systemImage, isSelected: selected.contains(index)) {
                             toggle(index)
                         }
                     }
                 }
             }
             GallerySection("Disabled") {
-                MSFlowLayout {
-                    MSChip("Archived") {}
-                    MSChip("Shared", isSelected: true) {}
+                ADFlowLayout {
+                    ADChip("Archived") {}
+                    ADChip("Shared", isSelected: true) {}
                 }
                 .disabled(true)
             }

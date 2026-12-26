@@ -1,32 +1,32 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct CardGallery: View {
-    @Environment(\.msTheme) private var theme
+    @Environment(\.adTheme) private var theme
 
     var body: some View {
         GalleryScreen(.card) {
-            ForEach(MSCardVariant.allCases, id: \.self) { variant in
+            ForEach(ADCardVariant.allCases, id: \.self) { variant in
                 GallerySection("\(variant)".capitalized) {
-                    MSCard(variant: variant) {
+                    ADCard(variant: variant) {
                         VStack(alignment: .leading, spacing: theme.spacing.extraSmall) {
-                            MSText("Weekly summary", style: .headline)
-                            MSText("12 tasks done, 3 due tomorrow.", style: .subheadline, color: \.secondaryLabel)
+                            ADText("Weekly summary", style: .headline)
+                            ADText("12 tasks done, 3 due tomorrow.", style: .subheadline, color: \.secondaryLabel)
                         }
                     }
                 }
             }
             GallerySection("Pressable") {
                 Button {} label: {
-                    MSCard(variant: .tinted) {
+                    ADCard(variant: .tinted) {
                         HStack {
-                            MSText("Press and hold", style: .headline)
+                            ADText("Press and hold", style: .headline)
                             Spacer()
-                            MSIcon(systemName: "chevron.right", textStyle: .footnote, color: \.tertiaryLabel)
+                            ADIcon(systemName: "chevron.right", textStyle: .footnote, color: \.tertiaryLabel)
                         }
                     }
                 }
-                .buttonStyle(.msPressable)
+                .buttonStyle(.adPressable)
             }
         }
     }

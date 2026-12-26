@@ -1,4 +1,4 @@
-# MoonStyle
+# AtlasDesign
 
 Shared UI library used by multiple apps. Built with SwiftUI and Combine. Provides primitive components, design tokens, theming, and a Coordinator protocol for MVVM-C navigation.
 
@@ -18,7 +18,7 @@ swift test
 ```
 
 ```bash
-xcodebuild -scheme MoonStyle -destination 'platform=iOS Simulator,name=iPhone 17' build test
+xcodebuild -scheme AtlasDesign -destination 'platform=iOS Simulator,name=iPhone 17' build test
 ```
 
 `swift build` targets macOS. Use `xcodebuild` to verify iOS-only APIs.
@@ -61,38 +61,38 @@ xcodebuild -project Gallery/Gallery.xcodeproj -scheme Gallery -destination 'plat
 Mandatory. Every file belongs to exactly one of these folders.
 
 ```
-Sources/MoonStyle/
+Sources/AtlasDesign/
 ├── Foundation/
 │   ├── Tokens/          Color, Typography, Shape, Spacing, Elevation, Interaction, Stroke, Motion (Apple HIG names)
-│   └── Theme/           MSTheme, theme EnvironmentKey, View+MSTheme
+│   └── Theme/           ADTheme, theme EnvironmentKey, View+ADTheme
 ├── Components/
-│   ├── Button/          MSButton, MSButtonStyle, MSButtonVariant, MSButtonAction
+│   ├── Button/          ADButton, ADButtonStyle, ADButtonVariant, ADButtonAction
 │   ├── Text/
 │   ├── TextField/
 │   ├── Icon/
-│   ├── IconTile/        MSIconTile, MSIconTileColor
+│   ├── IconTile/        ADIconTile, ADIconTileColor
 │   ├── Card/
-│   ├── ListRow/         MSListRow, MSListRowAccessory
+│   ├── ListRow/         ADListRow, ADListRowAccessory
 │   ├── Avatar/
 │   ├── Chip/
 │   ├── Badge/
 │   ├── Banner/
-│   ├── ChoiceRow/       MSChoiceRow, MSChoiceState
+│   ├── ChoiceRow/       ADChoiceRow, ADChoiceState
 │   ├── ProgressBar/
 │   ├── ProgressRing/
 │   ├── ZoomableImage/
 │   ├── FlowLayout/
 │   ├── EmptyState/      built on ContentUnavailableView
-│   ├── Toast/           MSToast data, view, modifier, View+MSToast
-│   ├── Dialog/          MSDialog data, view, modifier, View+MSDialog
-│   └── BottomSheet/     autosizing sheet container, modifier, View+MSBottomSheet
+│   ├── Toast/           ADToast data, view, modifier, View+ADToast
+│   ├── Dialog/          ADDialog data, view, modifier, View+ADDialog
+│   └── BottomSheet/     autosizing sheet container, modifier, View+ADBottomSheet
 ├── Modifiers/           reusable ViewModifiers and their View extensions
-├── Coordinator/         MSCoordinator, MSCoordinatorView, MSPresentation, MSChildCoordinator(s)
+├── Coordinator/         ADCoordinator, ADCoordinatorView, ADPresentation, ADChildCoordinator(s)
 ├── Extensions/          TypeName+Feature.swift for Foundation/SwiftUI types
 └── Resources/           assets, declared in Package.swift resources
-Tests/MoonStyleTests/       mirrors Sources/MoonStyle folder by folder
+Tests/AtlasDesignTests/       mirrors Sources/AtlasDesign folder by folder
 Docs/                    intents.md (why), specs.md (visual and API spec)
-Gallery/                 iOS showcase app, depends on MoonStyle as a local package
+Gallery/                 iOS showcase app, depends on AtlasDesign as a local package
 ├── project.yml          XcodeGen spec; Gallery.xcodeproj is generated from it
 └── Sources/
     ├── App/             GalleryApp, GalleryRootView
@@ -104,7 +104,7 @@ Gallery/                 iOS showcase app, depends on MoonStyle as a local packa
 - One folder per component under `Components/`, holding the view, its style, configuration, variants, and any modifier specific to that component. `Modifiers/` is only for modifiers shared across components.
 - No `Utils`, `Helpers`, `Common`, `Shared`, `Misc`, or similar catch-all folders.
 - Add a new top-level folder only for a single, clearly named responsibility.
-- Tests mirror source paths: `Sources/MoonStyle/Coordinator/X.swift` → `Tests/MoonStyleTests/Coordinator/XTests.swift`.
+- Tests mirror source paths: `Sources/AtlasDesign/Coordinator/X.swift` → `Tests/AtlasDesignTests/Coordinator/XTests.swift`.
 - Every new component gets a `GalleryComponent` case and a `Screens/Components/<Name>Gallery.swift` screen showing all variants and states. Gallery code follows the same rules as the library.
 
 ## Visual Style
@@ -119,14 +119,14 @@ Gallery/                 iOS showcase app, depends on MoonStyle as a local packa
 - Pressed state uses `interaction.pressedOpacity`; tappable cards and tiles also use `pressedScale`. Disabled uses `tertiaryLabel` and `quaternaryFill`, not opacity. Focused text fields get a `stroke.thick` tint border. No hover states.
 - Variants: button `prominent, bordered, plain` (destructive is a `ButtonRole`); card `grouped, tinted, material`; text field `filled, plain`.
 - Sizes come from SwiftUI `.controlSize`: `small` 34, `regular` 44, `large` 50. Every tap target is at least 44×44pt.
-- Inset grouped `List` with `MSListRow` is the main content container; cards are for standalone summaries.
-- Wrap no native control (`Toggle`, `Picker`, `Slider`, `Stepper`, `DatePicker`, `ProgressView`); `.msTheme` applies the tint to them.
+- Inset grouped `List` with `ADListRow` is the main content container; cards are for standalone summaries.
+- Wrap no native control (`Toggle`, `Picker`, `Slider`, `Stepper`, `DatePicker`, `ProgressView`); `.adTheme` applies the tint to them.
 - Motion: `press`, `standard`, `playful`; all respect Reduce Motion. No haptics.
 
 ## Components
 
 - Public API takes data and closures only. No ViewModels inside primitives.
-- Overlays are data-driven through bindings: `.msToast($toast)`, `.msDialog($dialog)`, `.msBottomSheet(isPresented:)`. Button-like actions use `MSButtonAction`.
+- Overlays are data-driven through bindings: `.adToast($toast)`, `.adDialog($dialog)`, `.adBottomSheet(isPresented:)`. Button-like actions use `ADButtonAction`.
 - Read styling from tokens and the theme in `@Environment`.
 - Expose customization through style protocols, following the `ButtonStyle` pattern.
 - Support Dynamic Type, Dark Mode, and accessibility labels/traits.
@@ -134,14 +134,14 @@ Gallery/                 iOS showcase app, depends on MoonStyle as a local packa
 
 ## Coordinator (MVVM-C)
 
-- `MSCoordinator` is a `@MainActor` protocol refining `ObservableObject`, with associated `Route: Hashable`, `Root: View` and `Destination: View`.
-- Coordinators hold `@Published var path: [Route]` and `@Published var presentation: MSPresentation<Route>?`, and build screens in `rootView()` and `destination(for:)`.
+- `ADCoordinator` is a `@MainActor` protocol refining `ObservableObject`, with associated `Route: Hashable`, `Root: View` and `Destination: View`.
+- Coordinators hold `@Published var path: [Route]` and `@Published var presentation: ADPresentation<Route>?`, and build screens in `rootView()` and `destination(for:)`.
 - Navigation goes through the protocol extensions: `push`, `pop`, `popToRoot`, `popTo(_:)`, `setStack(_:)`, `present(_:)`, `dismiss()`.
-- `MSPresentation` is `.sheet(Route)` or `.fullScreenCover(Route)`; one modal at a time, and push and modal share one `Route` type.
-- `MSCoordinatorView` wraps `NavigationStack(path:)` and `navigationDestination(for:)`, and binds `presentation` to `.sheet` and `.fullScreenCover`.
+- `ADPresentation` is `.sheet(Route)` or `.fullScreenCover(Route)`; one modal at a time, and push and modal share one `Route` type.
+- `ADCoordinatorView` wraps `NavigationStack(path:)` and `navigationDestination(for:)`, and binds `presentation` to `.sheet` and `.fullScreenCover`.
 - Views never navigate. ViewModels emit intents (closures or Combine publishers) and the coordinator handles them.
-- Child flows conform to `MSChildCoordinator` and call `finish()`. Parents keep a `let children = MSChildCoordinators()` and call `children.start(child) { ... }`; the child is held strongly until it finishes, then removed before the parent's closure runs.
-- A modal with its own stack is a child coordinator whose `MSCoordinatorView` the parent returns from `destination(for:)`.
+- Child flows conform to `ADChildCoordinator` and call `finish()`. Parents keep a `let children = ADChildCoordinators()` and call `children.start(child) { ... }`; the child is held strongly until it finishes, then removed before the parent's closure runs.
+- A modal with its own stack is a child coordinator whose `ADCoordinatorView` the parent returns from `destination(for:)`.
 - The library defines only the navigation infrastructure; apps define their own routes.
 
 ## Combine and Concurrency
@@ -159,5 +159,5 @@ Gallery/                 iOS showcase app, depends on MoonStyle as a local packa
 
 ## Public API
 
-- Prefix public top-level types with `MS` (`MSButton`, `MSTheme`) to avoid collisions in host apps.
+- Prefix public top-level types with `AD` (`ADButton`, `ADTheme`) to avoid collisions in host apps.
 - Follow semantic versioning. Breaking changes require a major version bump.

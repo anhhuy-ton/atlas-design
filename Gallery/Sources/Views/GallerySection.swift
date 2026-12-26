@@ -1,8 +1,8 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct GallerySection<Content: View>: View {
-    @Environment(\.msTheme) private var theme
+    @Environment(\.adTheme) private var theme
     private let title: String
     private let content: Content
 
@@ -13,7 +13,7 @@ struct GallerySection<Content: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spacing.small) {
-            MSText(verbatim: title, style: .subheadline, color: \.tint)
+            ADText(verbatim: title, style: .subheadline, color: \.tint)
             content
         }
     }

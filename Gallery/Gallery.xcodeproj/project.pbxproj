@@ -39,7 +39,7 @@
 		90AE041B216CAA9C503611F4 /* OnboardingDemoCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AEF99CC229EBFC4BBD1C9BB /* OnboardingDemoCoordinator.swift */; };
 		9191B66057F98D56BD9CF58D /* TextFieldGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF215951D4659354563E2F73 /* TextFieldGallery.swift */; };
 		9732A0AED9DFB041A8DF1F8E /* TextGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1103133D1E39A6B3B897B85C /* TextGallery.swift */; };
-		9CD03C9A74AB9D2D9C0932D2 /* MoonStyle in Frameworks */ = {isa = PBXBuildFile; productRef = 24798A016771A39EC9F08046 /* MoonStyle */; };
+		9CD03C9A74AB9D2D9C0932D2 /* AtlasDesign in Frameworks */ = {isa = PBXBuildFile; productRef = 197446FCC4EA8AFF4C5C659F /* AtlasDesign */; };
 		B2D84EFD5102ECF7AD36580E /* GalleryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300ABD500ACEA72676C0082B /* GalleryApp.swift */; };
 		D6366CF893B2BE7A735A98DD /* CoordinatorDemoCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37F98F11FE474F152FBFA2E9 /* CoordinatorDemoCoordinator.swift */; };
 		D7E65640E88F8F9B75368A7B /* ProgressBarGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4756ECC1B1FFB9AE577EA6CF /* ProgressBarGallery.swift */; };
@@ -81,7 +81,7 @@
 		856B6B02DFD606C960F3CBB0 /* Gallery.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Gallery.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		951303F7BA600B9E5416EE1F /* ChoiceRowGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoiceRowGallery.swift; sourceTree = "<group>"; };
 		9F1173E1BA67788CC1DAB388 /* ComponentListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComponentListView.swift; sourceTree = "<group>"; };
-		9F4C0D19CE7A835C1B1D5DCC /* MoonUI */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MoonUI; path = ..; sourceTree = SOURCE_ROOT; };
+		9F4C0D19CE7A835C1B1D5DCC /* atlas-design */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "atlas-design"; path = ..; sourceTree = SOURCE_ROOT; };
 		A26652123467CC552B2B3480 /* CoordinatorGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoordinatorGallery.swift; sourceTree = "<group>"; };
 		A8FC356A5A5C0AD3644D3A97 /* IconGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconGallery.swift; sourceTree = "<group>"; };
 		ACEB9DD78878BABCEA8B59D5 /* GalleryAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryAppearance.swift; sourceTree = "<group>"; };
@@ -100,7 +100,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9CD03C9A74AB9D2D9C0932D2 /* MoonStyle in Frameworks */,
+				9CD03C9A74AB9D2D9C0932D2 /* AtlasDesign in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -147,7 +147,7 @@
 		5D2CBE4E582919774FC56233 /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				9F4C0D19CE7A835C1B1D5DCC /* MoonUI */,
+				9F4C0D19CE7A835C1B1D5DCC /* atlas-design */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -235,7 +235,7 @@
 			);
 			name = Gallery;
 			packageProductDependencies = (
-				24798A016771A39EC9F08046 /* MoonStyle */,
+				197446FCC4EA8AFF4C5C659F /* AtlasDesign */,
 			);
 			productName = Gallery;
 			productReference = 856B6B02DFD606C960F3CBB0 /* Gallery.app */;
@@ -386,7 +386,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "MoonStyle Gallery";
+				INFOPLIST_KEY_CFBundleDisplayName = "AtlasDesign Gallery";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -394,7 +394,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.moonstyle.gallery;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atlasdesign.gallery;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -408,7 +408,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "MoonStyle Gallery";
+				INFOPLIST_KEY_CFBundleDisplayName = "AtlasDesign Gallery";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -416,7 +416,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.moonstyle.gallery;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atlasdesign.gallery;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -517,9 +517,9 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		24798A016771A39EC9F08046 /* MoonStyle */ = {
+		197446FCC4EA8AFF4C5C659F /* AtlasDesign */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = MoonStyle;
+			productName = AtlasDesign;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

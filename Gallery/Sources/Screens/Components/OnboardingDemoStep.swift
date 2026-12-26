@@ -1,8 +1,8 @@
-import MoonStyle
+import AtlasDesign
 import SwiftUI
 
 struct OnboardingDemoStep: View {
-    @Environment(\.msTheme) private var theme
+    @Environment(\.adTheme) private var theme
     let number: Int
     let total: Int
     let onNext: () -> Void
@@ -14,19 +14,19 @@ struct OnboardingDemoStep: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: theme.spacing.large) {
-            MSText(verbatim: "Step \(number) of \(total)", style: .title2)
-            MSText("This flow runs on a child coordinator with its own navigation stack.", color: \.secondaryLabel)
-            MSProgressBar(value: number, total: total)
+            ADText(verbatim: "Step \(number) of \(total)", style: .title2)
+            ADText("This flow runs on a child coordinator with its own navigation stack.", color: \.secondaryLabel)
+            ADProgressBar(value: number, total: total)
             Spacer()
             if isLast {
-                MSButton("Finish", isFullWidth: true, action: onFinish)
+                ADButton("Finish", isFullWidth: true, action: onFinish)
             } else {
-                MSButton("Next", isFullWidth: true, action: onNext)
+                ADButton("Next", isFullWidth: true, action: onNext)
             }
         }
         .padding(theme.spacing.medium)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .msBackground(\.groupedBackground)
+        .adBackground(\.groupedBackground)
         .navigationTitle("Child flow")
         .navigationBarTitleDisplayMode(.inline)
     }
