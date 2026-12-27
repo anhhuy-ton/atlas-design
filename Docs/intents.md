@@ -15,8 +15,8 @@ AtlasDesign lets several of my own apps share one UI so they look and behave ali
 
 ## Theming Model
 
-- Each app ships its own `ADTheme`: tint and optional status colors.
-- Neutral colors come from iOS system colors. Typography (San Francisco), shapes, spacing, elevation, motion, and component structure stay shared across apps.
+- Each app ships its own `ADTheme`: tint and optional status and neutral colors.
+- Neutral colors come from iOS system colors unless the theme replaces them. Typography (San Francisco), shapes, spacing, elevation, motion, and component structure stay shared across apps.
 - A rebrand is done by swapping the theme, not by restyling components.
 
 ## Growth Policy

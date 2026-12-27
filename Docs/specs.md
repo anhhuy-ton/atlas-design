@@ -19,12 +19,13 @@ AtlasDesign is native iOS with a warm, friendly voice. It feels like a well-made
 
 ## Theme
 
-An app's identity is its tint and, optionally, its status colors. Neutrals, typography and metrics are shared and not themable.
+An app's identity is its tint and, optionally, its status and neutral colors (labels, backgrounds, separators). Fills, typography and metrics are shared and not themable.
 
 ```swift
 public struct ADTheme: Sendable, Equatable {
     public let tint: Color
     public let onTint: Color
+    public let neutral: ADNeutralColors
     public let status: ADStatusColors
     public let spacing: ADSpacing
     public let shapes: ADShapes
@@ -39,21 +40,24 @@ public struct ADTheme: Sendable, Equatable {
 - `onTint` is the content color on solid tint. Default white. Apps with a light tint (yellow, mint) set it to black.
 - `.adTheme(_:)` injects the theme into the environment **and** applies `.tint(theme.tint)`, so native controls (Toggle, Slider, Picker, DatePicker, ProgressView, links) pick up the brand with no wrappers.
 - `ADTheme.standard` uses the defaults. `ADTheme.oceanDepths` becomes a tint-only example (teal `#1F6B6B` light, `#85D3D2` dark).
+- `neutral` defaults to `.system`. A theme that replaces it gives every role a light and a dark value, and `label` and `secondaryLabel` must pass 4.5:1 on every background and grouped background.
+- `ADTheme.midnight` has its own neutrals, from Xcode's editor themes: Midnight in dark (black page, `#141414` cards, tint `#786DFF`), Default (Light) in light (`#F5F5F5` page, white cards) with the tint `#543FE4`.
+- A native `List` draws its own page and row backgrounds. With a theme that replaces `neutral`, hide the list background, use `groupedBackground` behind it and `secondaryGroupedBackground` for the rows.
 
 ## Color
 
-Apple semantic names. Neutrals map to UIKit dynamic system colors, so Dark Mode and Increase Contrast work without extra values.
+Apple semantic names. By default neutrals map to UIKit dynamic system colors, so Dark Mode and Increase Contrast work without extra values.
 
 `ADColors` is read from the environment (`@Environment(\.adColors)`) and addressed by key path: `.adForeground(\.secondaryLabel)`.
 
 | Group | Roles | Source |
 |---|---|---|
 | Tint | `tint`, `onTint`, `tintFill` | theme; `tintFill` is tint at 15% (light) / 22% (dark) |
-| Labels | `label`, `secondaryLabel`, `tertiaryLabel`, `quaternaryLabel` | `UIColor.label` … |
-| Backgrounds | `background`, `secondaryBackground`, `tertiaryBackground` | `systemBackground` … |
-| Grouped backgrounds | `groupedBackground`, `secondaryGroupedBackground`, `tertiaryGroupedBackground` | `systemGroupedBackground` … |
+| Labels | `label`, `secondaryLabel`, `tertiaryLabel`, `quaternaryLabel` | theme `ADNeutralColors`; defaults `UIColor.label` … |
+| Backgrounds | `background`, `secondaryBackground`, `tertiaryBackground` | theme; defaults `systemBackground` … |
+| Grouped backgrounds | `groupedBackground`, `secondaryGroupedBackground`, `tertiaryGroupedBackground` | theme; defaults `systemGroupedBackground` … |
 | Fills | `fill`, `secondaryFill`, `tertiaryFill`, `quaternaryFill` | `systemFill` … |
-| Separators | `separator`, `opaqueSeparator` | `separator`, `opaqueSeparator` |
+| Separators | `separator`, `opaqueSeparator` | theme; defaults `UIColor.separator`, `UIColor.opaqueSeparator` |
 | Status | `success`, `warning`, `destructive`, `info` | theme `ADStatusColors`; defaults `systemGreen`, `systemOrange`, `systemRed`, `systemBlue` |
 | On status | `onStatus` | white, for content on solid status colors |
 | Status fills | `successFill`, `warningFill`, `destructiveFill`, `infoFill` | status color at the `tintFill` opacities |
@@ -319,7 +323,7 @@ Best effort, with this baseline for every component:
 - One screen per component showing every variant, size, role and state (default, pressed, disabled, loading, error, selected).
 - A **Native Controls** screen showing tinted `Toggle`, `Picker` styles, `Slider`, `Stepper`, `DatePicker` and `ProgressView` in a `List`.
 - A **Tokens** screen showing colors (light and dark), the type scale, spacing, shapes, elevation and motion.
-- A theme switcher between `.standard` and `.oceanDepths`, plus a light/dark toggle.
+- A theme switcher between `.standard`, `.oceanDepths` and `.midnight`, plus a light/dark toggle.
 
 ## Migration to 1.0
 

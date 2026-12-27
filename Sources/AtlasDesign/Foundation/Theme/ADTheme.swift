@@ -3,6 +3,7 @@ import SwiftUI
 public struct ADTheme: Sendable, Equatable {
     public let tint: Color
     public let onTint: Color
+    public let neutral: ADNeutralColors
     public let status: ADStatusColors
     public let spacing: ADSpacing
     public let shapes: ADShapes
@@ -14,6 +15,7 @@ public struct ADTheme: Sendable, Equatable {
     public init(
         tint: Color,
         onTint: Color = .white,
+        neutral: ADNeutralColors = .system,
         status: ADStatusColors = .system,
         spacing: ADSpacing = .standard,
         shapes: ADShapes = .standard,
@@ -24,6 +26,7 @@ public struct ADTheme: Sendable, Equatable {
     ) {
         self.tint = tint
         self.onTint = onTint
+        self.neutral = neutral
         self.status = status
         self.spacing = spacing
         self.shapes = shapes

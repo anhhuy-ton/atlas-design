@@ -113,7 +113,7 @@ Gallery/                 iOS showcase app, depends on AtlasDesign as a local pac
 
 - Native iOS with a warm, friendly voice. Use system controls, colors, San Francisco, SF Symbols, navigation and sheets; draw a component only when iOS does not ship one. shadcn/ui is not a reference.
 - Tokens use Apple HIG names: colors `tint`, `onTint`, `tintFill`, `label`, `secondaryLabel`, `background`, `groupedBackground`, `secondaryGroupedBackground`, `fill`, `separator`, `success`, `warning`, `destructive`, `info`; text styles `largeTitle` … `caption2`. Never Material words (`on…`, `container`, `surface`, `variant`).
-- Neutral colors are system colors. Apps theme only `tint`, `onTint` and status colors. San Francisco only; display styles (`largeTitle`–`title3`) use the rounded design.
+- Neutral colors are system colors unless the theme sets `neutral` (`ADNeutralColors`). Apps theme only `tint`, `onTint`, status and neutral colors. San Francisco only; display styles (`largeTitle`–`title3`) use the rounded design.
 - Scales use t-shirt sizes. Corners are continuous: `small` 6, `medium` 10 (buttons, fields, cards), `large` 14 (toasts), `extraLarge` 22 (dialogs, sheets), `full` capsule.
 - Depth comes from grouped backgrounds and materials. Elevation is only `none` or `floating` (toast, dialog).
 - Pressed state uses `interaction.pressedOpacity`; tappable cards and tiles also use `pressedScale`. Disabled uses `tertiaryLabel` and `quaternaryFill`, not opacity. Focused text fields get a `stroke.thick` tint border. No hover states.

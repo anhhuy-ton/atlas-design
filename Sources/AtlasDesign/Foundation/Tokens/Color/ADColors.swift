@@ -11,26 +11,26 @@ public struct ADColors: Sendable, Equatable {
     public let onTint: Color
     public let tintFill: Color
 
-    public let label = Color(uiColor: .label)
-    public let secondaryLabel = Color(uiColor: .secondaryLabel)
-    public let tertiaryLabel = Color(uiColor: .tertiaryLabel)
-    public let quaternaryLabel = Color(uiColor: .quaternaryLabel)
+    public let label: Color
+    public let secondaryLabel: Color
+    public let tertiaryLabel: Color
+    public let quaternaryLabel: Color
 
-    public let background = Color(uiColor: .systemBackground)
-    public let secondaryBackground = Color(uiColor: .secondarySystemBackground)
-    public let tertiaryBackground = Color(uiColor: .tertiarySystemBackground)
+    public let background: Color
+    public let secondaryBackground: Color
+    public let tertiaryBackground: Color
 
-    public let groupedBackground = Color(uiColor: .systemGroupedBackground)
-    public let secondaryGroupedBackground = Color(uiColor: .secondarySystemGroupedBackground)
-    public let tertiaryGroupedBackground = Color(uiColor: .tertiarySystemGroupedBackground)
+    public let groupedBackground: Color
+    public let secondaryGroupedBackground: Color
+    public let tertiaryGroupedBackground: Color
 
     public let fill = Color(uiColor: .systemFill)
     public let secondaryFill = Color(uiColor: .secondarySystemFill)
     public let tertiaryFill = Color(uiColor: .tertiarySystemFill)
     public let quaternaryFill = Color(uiColor: .quaternarySystemFill)
 
-    public let separator = Color(uiColor: .separator)
-    public let opaqueSeparator = Color(uiColor: .opaqueSeparator)
+    public let separator: Color
+    public let opaqueSeparator: Color
 
     public let success: Color
     public let warning: Color
@@ -52,6 +52,18 @@ public struct ADColors: Sendable, Equatable {
         tint = theme.tint
         onTint = theme.onTint
         tintFill = theme.tint.opacity(fillOpacity)
+        label = theme.neutral.label
+        secondaryLabel = theme.neutral.secondaryLabel
+        tertiaryLabel = theme.neutral.tertiaryLabel
+        quaternaryLabel = theme.neutral.quaternaryLabel
+        background = theme.neutral.background
+        secondaryBackground = theme.neutral.secondaryBackground
+        tertiaryBackground = theme.neutral.tertiaryBackground
+        groupedBackground = theme.neutral.groupedBackground
+        secondaryGroupedBackground = theme.neutral.secondaryGroupedBackground
+        tertiaryGroupedBackground = theme.neutral.tertiaryGroupedBackground
+        separator = theme.neutral.separator
+        opaqueSeparator = theme.neutral.opaqueSeparator
         success = theme.status.success
         warning = theme.status.warning
         destructive = theme.status.destructive
